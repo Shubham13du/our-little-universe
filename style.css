@@ -61,6 +61,36 @@ body.locked { overflow: hidden; height: 100vh; }
   50% { transform: scale(1.08); opacity: 1; }
 }
 
+
+/* ---------- Persistent ASCII atmosphere ---------- */
+#ascii {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  filter: drop-shadow(0 0 5px rgba(255, 190, 220, 0.22));
+  animation: asciiBreath 8s ease-in-out infinite;
+}
+body.ready #ascii { opacity: 1; }
+#intro {
+  background: transparent;
+}
+#intro.show { background: rgba(0, 0, 0, 0.96); }
+#intro.out { background: transparent; }
+@keyframes asciiBreath {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 190, 220, 0.16)); }
+  50% { filter: drop-shadow(0 0 9px rgba(255, 190, 220, 0.30)); }
+}
+@media (max-width: 600px) {
+  #ascii { opacity: 0; }
+  body.ready #ascii { opacity: 0.72; }
+}
+
 /* ---------- Intro ---------- */
 #intro {
   position: fixed;
@@ -73,7 +103,6 @@ body.locked { overflow: hidden; height: 100vh; }
 }
 #intro.show { opacity: 1; pointer-events: auto; }
 #intro.out { opacity: 0; pointer-events: none; }
-#ascii { width: 100%; height: 100%; display: block; }
 #introVideo {
   position: absolute;
   width: 1px;
