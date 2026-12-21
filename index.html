@@ -6,7 +6,7 @@
   <title>Happy New Year</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
@@ -46,14 +46,38 @@
       <div id="msgList"></div>
     </section>
 
-    <!-- 5. Circular gallery -->
-    <section class="gallery">
+    <!-- 5. 3D Ring Memory Carousel -->
+    <section class="gallery" id="gallery">
       <h2>Hamari yaadon ki galaxy ✨</h2>
-      <p class="hint">Kisi bhi photo par tap karo</p>
-      <div id="orbit"></div>
-      <div id="descCard">
-        <h3 id="descTitle">Ek photo chuno 💫</h3>
-        <p id="descText">Har photo ke saath mausam, music aur ek chhoti si yaad badal jayegi.</p>
+      <p class="hint">Ring ko ghumao: drag, swipe ya ← → keys</p>
+
+      <div class="scene" id="scene">
+        <div class="scene-bg">
+          <div class="bg-layer on" id="bgA"><div class="bg-img"></div></div>
+          <div class="bg-layer" id="bgB"><div class="bg-img"></div></div>
+        </div>
+        <div class="scene-light"></div>
+        <div class="scene-beams"></div>
+        <canvas id="sceneFx"></canvas>
+        <div class="portal" id="portal"></div>
+        <div class="ring-stage" id="ringStage" tabindex="0" aria-label="3D memory carousel">
+          <div class="ring" id="ring"></div>
+        </div>
+        <div class="floor-glow"></div>
+        <div class="pulse" id="pulse"></div>
+        <div class="vignette"></div>
+      </div>
+
+      <div class="memory-info" id="memInfo">
+        <span class="mem-date" id="memDate"></span>
+        <h3 class="mem-title" id="memTitle"></h3>
+        <p class="mem-desc" id="memDesc"></p>
+      </div>
+
+      <div class="ring-ctrl">
+        <button id="prevBtn" aria-label="Previous memory">‹</button>
+        <div id="dots"></div>
+        <button id="nextBtn" aria-label="Next memory">›</button>
       </div>
     </section>
 
