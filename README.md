@@ -1,33 +1,61 @@
 # Our Little Universe ✦
 
-A dreamy, interactive New Year surprise website.
+A dreamy, interactive New Year surprise website built with plain HTML, CSS and JavaScript.
+
+## Project structure
+
+```text
+our-little-universe/
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── media/
+│   ├── README.md
+│   ├── intro.mp4
+│   ├── img1.jpg ... img6.jpg
+│   └── song1.mp3 ... song3.mp3
+├── .nojekyll
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+The `media/` files are personal assets and must be uploaded by the site owner. The README inside that folder lists the exact filenames expected by `script.js`.
 
 ## Current experience
-- ASCII video intro with a skip/enter control
-- Magical flower garden
-- Scroll-revealed handwritten note
-- Circular interactive memory selector
-- Closing scene
 
-## Add your media
-Create an `assets` folder in the repository and upload:
-- `ascii-art.mp4` — your ASCII intro video
-- `your-song.mp3` — optional background music
+- Tap-to-open gate and ASCII video intro with skip control
+- Animated flower garden and scroll-revealed messages
+- Galaxy background, pointer/touch photo trail and pond-style ripples
+- 3D circular memory ring with drag, swipe, arrow buttons and autoplay
+- Selecting a memory changes the scene palette, background photo, particles, caption and optional music
 
-The website already points to those exact paths.
+## Personalise the content
 
-## Personalise the memories
-Open `script.js` and edit the five objects in the `memories` array:
-- `title`: memory heading
-- `text`: the little story for that memory
-- `date`: short caption
+Open `script.js` and edit the `CONFIG` object near the top:
+- `title` and `subtitle`
+- `messages`
+- `memories`: image path, title, date, description, accent, background colours, particle scene and song
 
-To add actual photos, upload them into `assets/memories/`; then we can replace the numbered circles with image thumbnails and tune each scene around the photo.
+Keep the media paths relative to the repository root, for example `media/img1.jpg`.
 
 ## Publish with GitHub Pages
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then Save.
-4. Wait for the Pages URL to appear on that screen.
 
-Built with plain HTML, CSS and JavaScript — no build step required.
+This repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`.
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions** (not “Deploy from a branch”).
+3. Commit/push to `main`, or open **Actions → Deploy static site to GitHub Pages → Run workflow**.
+4. Wait for the workflow to finish with a green check.
+5. The project site URL is:
+
+   `https://shubham13du.github.io/our-little-universe/`
+
+No Node.js build step is required.
+
+## Notes
+
+- The site code is stored at the repository root; do not move `index.html`, `style.css` or `script.js` into another folder.
+- The media folder is intentionally separate. Missing media files do not cause the HTML entry point itself to be missing, but their related visual/audio content will not load.
+- This is a public GitHub repository. Any photos, video or audio uploaded here can be accessed publicly.
