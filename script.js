@@ -1084,3 +1084,23 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+
+// ASCII section: open and close the full-screen artwork view.
+const asciiTab = $("#asciiTab");
+const asciiPanel = $("#asciiPanel");
+function openAscii() {
+  document.body.classList.add("ascii-open");
+  asciiTab.setAttribute("aria-expanded", "true");
+  asciiPanel.setAttribute("aria-hidden", "false");
+}
+function closeAscii() {
+  document.body.classList.remove("ascii-open");
+  asciiTab.setAttribute("aria-expanded", "false");
+  asciiPanel.setAttribute("aria-hidden", "true");
+}
+asciiTab.addEventListener("click", openAscii);
+$("#closeAscii").addEventListener("click", closeAscii);
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("ascii-open")) closeAscii();
+});
