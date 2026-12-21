@@ -6,6 +6,13 @@ const CONFIG = {
   subtitle: "Ye website sirf tumhare liye ✨",
   introVideo: "media/intro.mp4",
 
+  // Gallery se bahar (hero/messages) ka default theme aur music
+  base: { accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", song: "media/song1.mp3" },
+
+  // Ring apne aap next photo par jaye? (user chhune par ruk jata hai)
+  autoplay: true,
+  autoplayMs: 9000,
+
   messages: [
     "Ye saal tumhare saath bahut khoobsurat tha. Har din thoda aur special laga.",
     "Tumhari hansi meri sabse favourite cheez hai. Umeed hai naye saal mein aur zyada hanso.",
@@ -13,26 +20,33 @@ const CONFIG = {
     "Tum mere liye sirf ek insaan nahi, ek poori duniya ho. Happy New Year, meri jaan ❤️"
   ],
 
-  // accent = [R,G,B], bg1/bg2 = background colours is photo ke liye
+  /*
+    Har memory ke fields:
+    img, title, date, desc  -> content (date apni asli date se badlo)
+    song   -> optional; na do to base song chalta rahega
+    accent -> [R,G,B] light/glow ka rang
+    bg1/bg2 -> poore page ke background ke rang
+    scene  -> particles: "sparkles" | "hearts" | "rain" | "petals" | "fireflies" | "embers" | "snow"
+  */
   memories: [
-    { img: "media/img1.jpg", song: "media/song1.mp3", title: "Hamari Pehli Mulaqat",
+    { img: "media/img1.jpg", song: "media/song1.mp3", title: "Hamari Pehli Mulaqat", date: "12 March 2025",
       desc: "Wo din jab sab kuch shuru hua. Mujhe aaj bhi yaad hai tum kitni pyaari lag rahi thi.",
-      accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a" },
-    { img: "media/img2.jpg", song: "media/song1.mp3", title: "Wo Pehla Date",
+      accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", scene: "sparkles" },
+    { img: "media/img2.jpg", song: "media/song1.mp3", title: "Wo Pehla Date", date: "2 April 2025",
       desc: "Time kab nikal gaya pata hi nahi chala. Bas tumhari baatein aur tumhari muskaan.",
-      accent: [255, 170, 90], bg1: "#2b1606", bg2: "#070302" },
-    { img: "media/img3.jpg", song: "media/song2.mp3", title: "Barish Wali Shaam",
+      accent: [255, 170, 90], bg1: "#2b1606", bg2: "#070302", scene: "hearts" },
+    { img: "media/img3.jpg", song: "media/song2.mp3", title: "Barish Wali Shaam", date: "18 July 2025",
       desc: "Bheegte hue bhi wo din sabse sundar tha, kyunki tum saath thi.",
-      accent: [110, 170, 255], bg1: "#08162e", bg2: "#02040a" },
-    { img: "media/img4.jpg", song: "media/song2.mp3", title: "Tumhara Birthday",
+      accent: [110, 170, 255], bg1: "#08162e", bg2: "#02040a", scene: "rain" },
+    { img: "media/img4.jpg", song: "media/song2.mp3", title: "Tumhara Birthday", date: "9 September 2025",
       desc: "Tumhari khushi dekhna mere liye sabse bada gift tha.",
-      accent: [200, 130, 255], bg1: "#1d0a2e", bg2: "#06020a" },
-    { img: "media/img5.jpg", song: "media/song3.mp3", title: "Hamari Trip",
+      accent: [200, 130, 255], bg1: "#1d0a2e", bg2: "#06020a", scene: "petals" },
+    { img: "media/img5.jpg", song: "media/song3.mp3", title: "Hamari Trip", date: "21 October 2025",
       desc: "Naye raaste, purani baatein, aur tumhara haath mere haath mein.",
-      accent: [90, 220, 170], bg1: "#06261d", bg2: "#02070a" },
-    { img: "media/img6.jpg", song: "media/song3.mp3", title: "Aane Wala Kal",
+      accent: [90, 220, 170], bg1: "#06261d", bg2: "#02070a", scene: "fireflies" },
+    { img: "media/img6.jpg", song: "media/song3.mp3", title: "Aane Wala Kal", date: "1 January 2027",
       desc: "Ye toh bas shuruaat hai. Hamari kahani ke abhi bahut se pyaare panne baaki hain.",
-      accent: [255, 210, 90], bg1: "#2a2306", bg2: "#070602" }
+      accent: [255, 210, 90], bg1: "#2a2306", bg2: "#070602", scene: "embers" }
   ]
 };
 
@@ -42,8 +56,10 @@ const CONFIG = {
 const $ = (s) => document.querySelector(s);
 const M = CONFIG.memories;
 const isMobile = matchMedia("(max-width: 700px)").matches;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
 const rnd = (a, b) => a + Math.random() * (b - a);
+const mod = (n, m) => ((n % m) + m) % m;
 
 function drawCover(ctx, img, x, y, w, h) {
   const iw = img.naturalWidth, ih = img.naturalHeight;
@@ -141,7 +157,7 @@ function endIntro() {
   document.body.classList.remove("locked");
   document.body.classList.add("ready");
   window.scrollTo(0, 0);
-  playSong(M[0].song);
+  playSong(CONFIG.base.song);
   setTimeout(() => ($("#intro").style.display = "none"), 1100);
 }
 
@@ -229,8 +245,8 @@ const ptr = { x: -999, y: -999 };
 let lastTrail = { x: -999, y: -999 };
 let lastRip = { x: -999, y: -999 };
 let trailIdx = 0;
-const themeCur = M[0].accent.slice();
-let themeTarget = M[0].accent.slice();
+const themeCur = CONFIG.base.accent.slice();
+let themeTarget = CONFIG.base.accent.slice();
 
 const trailImgs = M.map((m) => { const i = new Image(); i.src = m.img; return i; });
 
@@ -381,6 +397,9 @@ const fc = $("#flowerCanvas");
 const fcx = fc.getContext("2d");
 const NPTS = isMobile ? 1800 : 3200;
 let FW = 0, FH = 0;
+let flowerVisible = true;
+
+new IntersectionObserver(([e]) => { flowerVisible = e.isIntersecting; }).observe(fc);
 
 function resizeFlower() {
   FW = fc.clientWidth;
@@ -545,13 +564,13 @@ addEventListener("pointermove", (e) => {
 });
 
 function drawFlowers(t) {
-  if (!FW) return;
+  if (!FW || !flowerVisible) return;
   fcx.clearRect(0, 0, FW, FH);
   if (!dragging) dragYaw *= 0.985;
   const yaw = Math.sin(t * 0.0004) * 0.6 + dragYaw;
   const cy = Math.cos(yaw), sy = Math.sin(yaw);
   const scale = Math.min(FW, FH * 0.95) * 0.42;
-  const size = (isMobile ? 1.6 : 2) ;
+  const size = isMobile ? 1.6 : 2;
 
   fcx.globalCompositeOperation = "lighter";
   for (const p of pts) {
@@ -593,64 +612,457 @@ CONFIG.messages.forEach((text) => {
 });
 
 /* =====================================================
-   CIRCULAR GALLERY
+   3D RING MEMORY CAROUSEL
    ===================================================== */
-const orbit = $("#orbit");
-const ORB = isMobile ? 84 : 120;
-let orbitAngle = 0;
-let orbitPaused = false;
+const scene = $("#scene");
+const stage = $("#ringStage");
+const ring = $("#ring");
+const portal = $("#portal");
+const pulse = $("#pulse");
+const bgA = $("#bgA");
+const bgB = $("#bgB");
+const memInfo = $("#memInfo");
+const memDate = $("#memDate");
+const memTitle = $("#memTitle");
+const memDesc = $("#memDesc");
+const rootStyle = document.documentElement.style;
 
-const orbItems = M.map((m, i) => {
-  const b = document.createElement("button");
-  b.className = "orb";
-  b.innerHTML = `<img src="${m.img}" alt="${m.title}" />`;
-  b.addEventListener("click", () => selectMemory(i));
-  orbit.appendChild(b);
-  return b;
+const N = M.length;
+const STEP = 360 / N;
+const TILT = 7; // ring ko thoda upar se dekhne ka angle
+
+let CW = 200, CH = 270, RING_R = 300;
+let ang = 0;          // ring ka current angle (degrees)
+let target = 0;       // ring jis angle par settle hogi
+let gDrag = false, gMoved = false;
+let gLastX = 0, gStartX = 0, gLastT = 0, gVel = 0, gDownEl = null;
+let committedIdx = -1, pendingIdx = -1, commitTimer = null;
+let sceneVisible = false;   // screen ke aas-paas
+let sceneInView = false;    // kaafi dikh raha hai (environment active)
+let lastInteract = performance.now();
+let bgFlip = false;
+let infoTimer = null;
+
+/* ---- build cards ---- */
+const cards = M.map((m, i) => {
+  const el = document.createElement("div");
+  el.className = "card";
+  el.dataset.i = i;
+
+  const face = document.createElement("div");
+  face.className = "face";
+  const img = document.createElement("img");
+  img.src = m.img;
+  img.alt = m.title;
+  img.draggable = false;
+  const shade = document.createElement("div");
+  shade.className = "shade";
+  const gloss = document.createElement("div");
+  gloss.className = "gloss";
+  face.append(img, shade, gloss);
+  el.appendChild(face);
+  ring.appendChild(el);
+  return { el, shade };
 });
 
-orbit.addEventListener("mouseenter", () => (orbitPaused = true));
-orbit.addEventListener("mouseleave", () => (orbitPaused = false));
+/* ---- dots ---- */
+const dotsEl = $("#dots");
+const dots = M.map((m, i) => {
+  const d = document.createElement("button");
+  d.className = "dot";
+  d.setAttribute("aria-label", m.title);
+  d.addEventListener("click", () => { lastInteract = performance.now(); goTo(i); });
+  dotsEl.appendChild(d);
+  return d;
+});
 
-function layoutOrbit() {
-  const w = orbit.clientWidth, h = orbit.clientHeight;
-  if (!w) return;
-  const rx = w * 0.38, ry = h * 0.28;
-  if (!orbitPaused) orbitAngle += 0.004;
-  orbItems.forEach((b, i) => {
-    const a = orbitAngle + (i * 2 * Math.PI) / orbItems.length;
-    const depth = (Math.sin(a) + 1) / 2; // 1 = saamne
-    const s = 0.55 + 0.6 * depth;
-    const x = w / 2 + Math.cos(a) * rx - ORB / 2;
-    const y = h / 2 + Math.sin(a) * ry - ORB / 2;
-    b.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
-    b.style.zIndex = Math.round(depth * 100);
-    b.style.opacity = 0.55 + 0.45 * depth;
-  });
+/* ---- initial background layer ---- */
+bgA.querySelector(".bg-img").style.backgroundImage = `url("${M[0].img}")`;
+scene.style.setProperty("--glow", `rgb(${M[0].accent.join(",")})`);
+
+/* ---- sizing ---- */
+function resizeScene() {
+  const w = scene.clientWidth, h = scene.clientHeight;
+  if (!w || !h) return;
+  SW = w; SH = h;
+  sfx.width = SW * DPR;
+  sfx.height = SH * DPR;
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  CH = Math.min(h * 0.56, 340);
+  CW = Math.round(CH * 0.74);
+  if (CW > w * 0.42) { CW = Math.round(w * 0.42); CH = Math.round(CW / 0.74); }
+  const minR = (CW / 2) / Math.tan(Math.PI / Math.max(N, 3)) * 1.2;
+  RING_R = Math.max(minR, CW * 1.35, Math.min(w * 0.26, 420));
+
+  scene.style.setProperty("--cw", CW + "px");
+  scene.style.setProperty("--ch", CH + "px");
+  stage.style.perspective = Math.max(900, RING_R * 3.2) + "px";
+  portal.style.width = portal.style.height = Math.round(CH * 1.4) + "px";
 }
 
-function selectMemory(i) {
+/* ---- navigation ---- */
+function snapAngle(x) { return Math.round(x / STEP) * STEP; }
+
+function goTo(i) {
+  const half = Math.floor(N / 2);
+  const k = Math.round(-target / STEP);
+  const delta = mod(i - k + half, N) - half;
+  target = -(k + delta) * STEP;
+}
+
+function stepBy(dir) {
+  const k = Math.round(-target / STEP);
+  target = -(k + dir) * STEP;
+}
+
+$("#prevBtn").addEventListener("click", () => { lastInteract = performance.now(); stepBy(-1); });
+$("#nextBtn").addEventListener("click", () => { lastInteract = performance.now(); stepBy(1); });
+
+/* ---- drag / swipe ---- */
+stage.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  gDrag = true;
+  gMoved = false;
+  gLastX = gStartX = e.clientX;
+  gLastT = performance.now();
+  gVel = 0;
+  gDownEl = e.target.closest(".card");
+  lastInteract = gLastT;
+  stage.classList.add("dragging");
+  try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+stage.addEventListener("pointermove", (e) => {
+  if (!gDrag) return;
+  const now = performance.now();
+  const dx = e.clientX - gLastX;
+  const dtm = Math.max(1, now - gLastT);
+  if (Math.abs(e.clientX - gStartX) > 6) gMoved = true;
+  const k = 91.7 / RING_R; // degrees per pixel
+  ang += dx * k;
+  target = ang;
+  gVel = gVel * 0.6 + ((dx * k) / dtm) * 1000 * 0.4; // deg/sec
+  gLastX = e.clientX;
+  gLastT = now;
+  lastInteract = now;
+});
+
+function endDrag() {
+  if (!gDrag) return;
+  gDrag = false;
+  stage.classList.remove("dragging");
+  const now = performance.now();
+  lastInteract = now;
+
+  if (!gMoved && gDownEl) {
+    goTo(Number(gDownEl.dataset.i));
+  } else {
+    if (now - gLastT > 90) gVel = 0;
+    const fling = Math.max(-STEP * 2.5, Math.min(STEP * 2.5, gVel * 0.18));
+    target = snapAngle(ang + fling);
+  }
+  gDownEl = null;
+}
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+
+/* ---- keyboard + horizontal wheel ---- */
+stage.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") { lastInteract = performance.now(); stepBy(1); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { lastInteract = performance.now(); stepBy(-1); e.preventDefault(); }
+});
+
+let wheelAcc = 0, wheelLock = false;
+stage.addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // vertical scroll page ko jaane do
+  e.preventDefault();
+  if (wheelLock) return;
+  wheelAcc += e.deltaX;
+  if (Math.abs(wheelAcc) > 50) {
+    lastInteract = performance.now();
+    stepBy(wheelAcc > 0 ? 1 : -1);
+    wheelAcc = 0;
+    wheelLock = true;
+    setTimeout(() => (wheelLock = false), 380);
+  }
+}, { passive: false });
+
+/* ---- render ring (har frame) ---- */
+function renderRing(t) {
+  const idle = !gDrag && Math.abs(target - ang) < 0.4;
+  const breathe = idle ? Math.sin(t * 0.0009) * 0.8 : 0;
+  const a = ang + breathe;
+  const bob = Math.sin(t * 0.0012) * 6;
+  const tr = TILT * Math.PI / 180;
+
+  ring.style.transform =
+    `translate3d(0px,${(-RING_R * Math.sin(tr) + bob).toFixed(2)}px,${-RING_R}px) rotateX(${-TILT}deg) rotateY(${a.toFixed(3)}deg)`;
+
+  for (let i = 0; i < N; i++) {
+    const d = mod(i * STEP + a + 180, 360) - 180;           // -180..180, 0 = saamne
+    const c = Math.max(0, 1 - Math.abs(d) / STEP);           // 1 = bilkul centre
+    const e = c * c * (3 - 2 * c);                           // smoothstep
+    const depth = (Math.cos(d * Math.PI / 180) + 1) / 2;     // 1 = aage, 0 = peeche
+    const s = 1 + 0.16 * e;
+    const z = RING_R + 90 * e;
+    const o = 0.3 + 0.7 * Math.pow(depth, 1.2);
+
+    const card = cards[i];
+    card.el.style.transform = `rotateY(${i * STEP}deg) translateZ(${z.toFixed(2)}px) scale(${s.toFixed(4)})`;
+    card.el.style.opacity = Math.min(1, o).toFixed(3);
+    card.shade.style.opacity = (0.55 * (1 - Math.max(e, depth * depth))).toFixed(3);
+  }
+}
+
+/* ---- info text (handwritten reveal) ---- */
+function showInfo(i, instant) {
   const m = M[i];
-  orbItems.forEach((b, j) => b.classList.toggle("sel", i === j));
+  clearTimeout(infoTimer);
+  const apply = () => {
+    memDate.textContent = m.date ? "📅 " + m.date : "";
+    memTitle.textContent = m.title;
+    memDesc.textContent = m.desc;
+    memInfo.classList.remove("out", "write");
+    void memInfo.offsetWidth;
+    memInfo.classList.add("write");
+  };
+  if (instant) { apply(); return; }
+  memInfo.classList.add("out");
+  infoTimer = setTimeout(apply, 320);
+}
 
-  // environment change
-  themeTarget = m.accent.slice();
-  const root = document.documentElement.style;
-  root.setProperty("--bg1", m.bg1);
-  root.setProperty("--bg2", m.bg2);
-  root.setProperty("--accent", m.accent.join(","));
+/* ---- environment (cinematic transition) ---- */
+function setGlobalTheme(accent, bg1, bg2) {
+  themeTarget = accent.slice();
+  rootStyle.setProperty("--bg1", bg1);
+  rootStyle.setProperty("--bg2", bg2);
+  rootStyle.setProperty("--accent", accent.join(","));
+}
 
-  // description
-  const card = $("#descCard");
-  $("#descTitle").textContent = m.title;
-  $("#descText").textContent = m.desc;
-  card.classList.remove("in");
-  void card.offsetWidth;
-  card.classList.add("in");
+function applyEnvironment(i) {
+  const m = M[i];
 
-  // music + pond ripple
-  playSong(m.song);
-  addRipple(innerWidth / 2, innerHeight / 2);
+  // 1. background scene crossfade (blurred photo)
+  const next = bgFlip ? bgA : bgB;
+  const prev = bgFlip ? bgB : bgA;
+  next.querySelector(".bg-img").style.backgroundImage = `url("${m.img}")`;
+  next.classList.add("on");
+  prev.classList.remove("on");
+  bgFlip = !bgFlip;
+
+  // 2. ambient lighting (CSS @property se smooth rang badlega)
+  scene.style.setProperty("--glow", `rgb(${m.accent.join(",")})`);
+
+  // 3. scene particles
+  fxType = m.scene || "sparkles";
+
+  // 4. poore page ka palette + galaxy tint
+  setGlobalTheme(m.accent, m.bg1, m.bg2);
+
+  // 5. music (memory ka song, na ho to base song)
+  playSong(m.song || CONFIG.base.song);
+
+  // 6. portal pulse + pond ripple
+  pulse.classList.remove("go");
+  void pulse.offsetWidth;
+  pulse.classList.add("go");
+  const r = scene.getBoundingClientRect();
+  addRipple(r.left + r.width / 2, r.top + r.height * 0.46);
+}
+
+function revertEnvironment() {
+  const b = CONFIG.base;
+  setGlobalTheme(b.accent, b.bg1, b.bg2);
+  playSong(b.song);
+}
+
+function commit(i, instant) {
+  committedIdx = i;
+  cards.forEach((c, k) => c.el.classList.toggle("active", k === i));
+  dots.forEach((d, k) => d.classList.toggle("active", k === i));
+  showInfo(i, instant);
+  if (sceneInView) applyEnvironment(i);
+}
+
+/* ---- scene particles ---- */
+const sfx = $("#sceneFx");
+const sctx = sfx.getContext("2d");
+let SW = 0, SH = 0;
+let fxType = M[0].scene || "sparkles";
+const parts = [];
+const FX_MAX = isMobile ? 45 : 90;
+
+function spawn(type, anywhere) {
+  const p = { type, a: 0, dying: false, ph: Math.random() * 6.28, x: rnd(0, SW), y: 0, vx: 0, vy: 0, s: 1, rot: rnd(0, 6.28), vr: rnd(-0.03, 0.03) };
+  switch (type) {
+    case "snow":
+      p.y = anywhere ? rnd(0, SH) : -10; p.vy = rnd(0.4, 1.1); p.vx = rnd(-0.2, 0.2); p.s = rnd(1.2, 3.2); break;
+    case "rain":
+      p.y = anywhere ? rnd(0, SH) : -20; p.vy = rnd(9, 14); p.vx = -2.2; p.s = rnd(10, 20); break;
+    case "petals":
+      p.y = anywhere ? rnd(0, SH) : -14; p.vy = rnd(0.6, 1.4); p.vx = rnd(0.2, 0.9); p.s = rnd(5, 9); break;
+    case "embers":
+      p.y = anywhere ? rnd(0, SH) : SH + 10; p.vy = -rnd(0.5, 1.5); p.vx = rnd(-0.3, 0.3); p.s = rnd(1.2, 2.8); break;
+    case "hearts":
+      p.y = anywhere ? rnd(0, SH) : SH + 14; p.vy = -rnd(0.4, 1.1); p.vx = rnd(-0.25, 0.25); p.s = rnd(8, 16); break;
+    case "fireflies":
+      p.y = rnd(0, SH); p.vx = rnd(-0.3, 0.3); p.vy = rnd(-0.3, 0.3); p.s = rnd(2, 4); break;
+    default: // sparkles
+      p.y = rnd(0, SH); p.s = rnd(2, 5); break;
+  }
+  return p;
+}
+
+function drawScene(t) {
+  sctx.clearRect(0, 0, SW, SH);
+  if (!SW) return;
+
+  let live = 0;
+  for (const p of parts) if (!p.dying) live++;
+  const toSpawn = Math.min(3, FX_MAX - live);
+  for (let k = 0; k < toSpawn; k++) parts.push(spawn(fxType, true));
+
+  const rgb = themeCur.map(Math.round).join(",");
+  sctx.globalCompositeOperation = "lighter";
+
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    if (p.type !== fxType) p.dying = true;
+    if (p.dying) {
+      p.a -= 0.025;
+      if (p.a <= 0) { parts.splice(i, 1); continue; }
+    } else if (p.a < 1) {
+      p.a = Math.min(1, p.a + 0.02);
+    }
+
+    let recycle = false;
+    switch (p.type) {
+      case "snow":
+        p.x += p.vx + Math.sin(t * 0.001 + p.ph) * 0.3; p.y += p.vy;
+        recycle = p.y > SH + 10; break;
+      case "rain":
+        p.x += p.vx; p.y += p.vy;
+        recycle = p.y > SH + 20 || p.x < -20; break;
+      case "petals":
+        p.x += p.vx + Math.sin(t * 0.0015 + p.ph) * 0.8; p.y += p.vy; p.rot += p.vr;
+        recycle = p.y > SH + 14 || p.x > SW + 20; break;
+      case "embers":
+        p.x += p.vx + Math.sin(t * 0.002 + p.ph) * 0.4; p.y += p.vy;
+        recycle = p.y < -10; break;
+      case "hearts":
+        p.x += p.vx + Math.sin(t * 0.0015 + p.ph) * 0.5; p.y += p.vy;
+        recycle = p.y < -16; break;
+      case "fireflies":
+        p.vx += rnd(-0.02, 0.02); p.vy += rnd(-0.02, 0.02);
+        p.vx = Math.max(-0.5, Math.min(0.5, p.vx));
+        p.vy = Math.max(-0.5, Math.min(0.5, p.vy));
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = SW + 10; else if (p.x > SW + 10) p.x = -10;
+        if (p.y < -10) p.y = SH + 10; else if (p.y > SH + 10) p.y = -10;
+        break;
+      default: break;
+    }
+    if (recycle && !p.dying) {
+      const np = spawn(p.type, false);
+      p.x = np.x; p.y = np.y; p.vx = np.vx; p.vy = np.vy; p.s = np.s;
+    }
+
+    const al = p.a;
+    switch (p.type) {
+      case "snow":
+        sctx.fillStyle = `rgba(255,255,255,${0.8 * al})`;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.s, 0, 6.283); sctx.fill();
+        break;
+      case "rain":
+        sctx.strokeStyle = `rgba(170,205,255,${0.45 * al})`;
+        sctx.lineWidth = 1;
+        sctx.beginPath(); sctx.moveTo(p.x, p.y); sctx.lineTo(p.x - p.vx * 1.2, p.y - p.s); sctx.stroke();
+        break;
+      case "petals":
+        sctx.save();
+        sctx.translate(p.x, p.y);
+        sctx.rotate(p.rot);
+        sctx.fillStyle = `rgba(${rgb},${0.8 * al})`;
+        sctx.beginPath(); sctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, 6.283); sctx.fill();
+        sctx.restore();
+        break;
+      case "embers": {
+        const fl = 0.5 + 0.5 * Math.sin(t * 0.01 + p.ph);
+        sctx.fillStyle = `rgba(255,150,60,${0.14 * fl * al})`;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.s * 3.5, 0, 6.283); sctx.fill();
+        sctx.fillStyle = `rgba(255,210,120,${(0.5 + 0.5 * fl) * al})`;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.s, 0, 6.283); sctx.fill();
+        break;
+      }
+      case "hearts":
+        sctx.fillStyle = `rgba(${rgb},${0.7 * al})`;
+        sctx.font = `${p.s}px sans-serif`;
+        sctx.fillText("♥", p.x, p.y);
+        break;
+      case "fireflies": {
+        const tw = 0.5 + 0.5 * Math.sin(t * 0.003 + p.ph);
+        sctx.fillStyle = `rgba(220,255,150,${0.13 * tw * al})`;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.s * 4.5, 0, 6.283); sctx.fill();
+        sctx.fillStyle = `rgba(255,250,170,${0.9 * tw * al})`;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.s, 0, 6.283); sctx.fill();
+        break;
+      }
+      default: { // sparkles
+        const tw = 0.5 + 0.5 * Math.sin(t * 0.002 + p.ph * 2);
+        const s = p.s * (0.8 + tw);
+        sctx.strokeStyle = `rgba(255,255,255,${0.85 * tw * al})`;
+        sctx.lineWidth = 1;
+        sctx.beginPath();
+        sctx.moveTo(p.x - s, p.y); sctx.lineTo(p.x + s, p.y);
+        sctx.moveTo(p.x, p.y - s); sctx.lineTo(p.x, p.y + s);
+        sctx.stroke();
+        break;
+      }
+    }
+  }
+  sctx.globalCompositeOperation = "source-over";
+}
+
+/* ---- per-frame update ---- */
+function updateGallery(t, dt) {
+  if (!sceneVisible) return;
+
+  if (!gDrag) ang += (target - ang) * (1 - Math.exp(-dt * 6.5));
+  renderRing(t);
+
+  // jo photo sabse paas hai, wo 0.2s tik jaye tab hi environment badlo (flash se bachne ke liye)
+  const near = mod(Math.round(-ang / STEP), N);
+  if (near !== pendingIdx) {
+    pendingIdx = near;
+    clearTimeout(commitTimer);
+    if (near !== committedIdx) commitTimer = setTimeout(() => commit(near), 200);
+  }
+
+  drawScene(t);
+}
+
+/* ---- visibility: environment sirf tab jab gallery dikh rahi ho ---- */
+new IntersectionObserver(([e]) => {
+  sceneVisible = e.isIntersecting;
+  if (e.intersectionRatio >= 0.4 && !sceneInView) {
+    sceneInView = true;
+    if (committedIdx >= 0) applyEnvironment(committedIdx);
+  } else if (e.intersectionRatio < 0.15 && sceneInView) {
+    sceneInView = false;
+    revertEnvironment();
+  }
+}, { threshold: [0, 0.15, 0.4, 0.7] }).observe(scene);
+
+/* ---- autoplay ---- */
+if (CONFIG.autoplay && !reduceMotion) {
+  setInterval(() => {
+    if (!sceneInView || gDrag) return;
+    if (performance.now() - lastInteract < CONFIG.autoplayMs) return;
+    if (Math.abs(target - ang) > 1) return;
+    stepBy(1);
+    lastInteract = performance.now();
+  }, 1000);
 }
 
 /* =====================================================
@@ -658,13 +1070,19 @@ function selectMemory(i) {
    ===================================================== */
 resizeFx();
 resizeFlower();
-addEventListener("resize", resizeFlower);
+resizeScene();
+addEventListener("resize", () => { resizeFlower(); resizeScene(); });
 setFlower(0);
+pendingIdx = 0;
+commit(0, true);
 
+let lastNow = performance.now();
 function frame(t) {
+  const dt = Math.min(0.05, (t - lastNow) / 1000);
+  lastNow = t;
   drawFx(t);
   drawFlowers(t);
-  layoutOrbit();
+  updateGallery(t, dt);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
