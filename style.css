@@ -76,7 +76,40 @@ body.locked { overflow: hidden; height: 100vh; }
   filter: drop-shadow(0 0 5px rgba(255, 190, 220, 0.22));
   animation: asciiBreath 8s ease-in-out infinite;
 }
-body.ready #ascii { opacity: 1; }
+body.ready #ascii { opacity: 0; }
+body.ascii-open #ascii { opacity: 1; z-index: 131; filter: drop-shadow(0 0 8px rgba(255,190,220,.4)); }
+#asciiTab {
+  position: fixed; top: 14px; left: 14px; z-index: 125;
+  padding: 11px 17px; border-radius: 999px;
+  border: 1px solid rgba(255,190,220,.38);
+  background: rgba(24,8,25,.58); color: #ffe5ef;
+  font: 500 13px "Poppins", sans-serif; letter-spacing: .4px;
+  backdrop-filter: blur(12px); cursor: pointer;
+  box-shadow: 0 0 22px rgba(255,120,160,.12);
+  opacity: 0; pointer-events: none; transition: opacity .6s, background .3s;
+}
+body.ready #asciiTab { opacity: 1; pointer-events: auto; }
+#asciiTab:hover { background: rgba(110,35,75,.78); }
+#asciiPanel {
+  position: fixed; inset: 0; z-index: 130; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  padding: 90px 24px 32px; text-align: center;
+  background: radial-gradient(ellipse at center, rgba(36,9,35,.48), rgba(2,1,10,.94));
+  backdrop-filter: blur(2px); opacity: 0; visibility: hidden;
+  pointer-events: none; transition: opacity .55s, visibility .55s;
+}
+body.ascii-open #asciiPanel { opacity: 1; visibility: visible; pointer-events: auto; }
+.ascii-panel-head { position: absolute; top: 25px; left: 28px; right: 28px; display:flex; align-items:center; justify-content:space-between; text-align:left; }
+.ascii-panel-head h2 { color:#ffe5ef; font: 600 clamp(22px,4vw,34px) "Playfair Display",serif; margin-top:5px; text-shadow:0 0 22px rgba(255,120,180,.45); }
+.ascii-kicker { color:#ff9ec4; font: 11px "Poppins",sans-serif; letter-spacing:3px; }
+#closeAscii { width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:white; font-size:30px; cursor:pointer; }
+.ascii-caption { margin-top: min(65vh,560px); color:rgba(255,225,238,.78); font:18px "Caveat",cursive; text-shadow:0 0 12px #ff78a0; }
+body.ascii-open { overflow:hidden; }
+@media(max-width:600px) {
+  #asciiTab { top:12px; left:12px; padding:9px 12px; font-size:11px; }
+  .ascii-panel-head { left:18px; right:18px; top:20px; }
+  .ascii-caption { margin-top:55vh; }
+}
 #intro {
   background: transparent;
 }
@@ -88,7 +121,7 @@ body.ready #ascii { opacity: 1; }
 }
 @media (max-width: 600px) {
   #ascii { opacity: 0; }
-  body.ready #ascii { opacity: 0.72; }
+  body.ascii-open #ascii { opacity: .9; }
 }
 
 /* ---------- Intro ---------- */
