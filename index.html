@@ -1,107 +1,65 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b1b">
-  <meta name="description" content="A little universe made of flowers, memories, and moments.">
-  <title>Our Little Universe ✦</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
+<body class="locked">
 
-  <section class="intro" id="intro" aria-label="Opening video">
-    <video class="ascii-video" id="asciiVideo" autoplay muted playsinline>
-      <source src="assets/ascii-art.mp4" type="video/mp4">
-    </video>
-    <div class="intro-shade"></div>
-    <div class="intro-copy">
-      <p class="eyebrow">A small universe, made for you</p>
-      <h1>Somewhere between<br><em>stars and flowers...</em></h1>
-      <button class="enter-button" id="enterButton">Step inside <span>↗</span></button>
-      <p class="sound-note">A little moment made with love</p>
+  <!-- Galaxy + photo trail + pond ripple (peeche fixed canvas) -->
+  <canvas id="fx"></canvas>
+
+  <!-- 1. Tap to open -->
+  <div id="gate">
+    <div class="gate-box">
+      <div class="gift">🎁</div>
+      <p>Tap to open</p>
     </div>
-    <button class="skip-button" id="skipIntro">Skip intro ↗</button>
-  </section>
+  </div>
 
-  <main id="experience" class="experience" aria-hidden="true">
-    <header class="topbar">
-      <a class="wordmark" href="#garden">our little universe <span>✦</span></a>
-      <button class="music-button" id="musicButton" aria-label="Toggle music">♫ <span>Music off</span></button>
-    </header>
+  <!-- 2. ASCII intro -->
+  <div id="intro">
+    <canvas id="ascii"></canvas>
+    <video id="introVideo" playsinline preload="auto"></video>
+    <button id="skip">Skip ›</button>
+  </div>
 
-    <section class="garden section" id="garden">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="garden-copy reveal">
-        <p class="eyebrow">01 — A place of our own</p>
-        <h2>In a world full of places,<br><em>I'd still choose this one.</em></h2>
-        <p class="garden-subtitle">Take a little walk. Something lovely is waiting to bloom.</p>
-        <a class="scroll-cue" href="#letter">Wander a little <span>↓</span></a>
-      </div>
-      <div class="flower-field" aria-hidden="true">
-        <div class="flower flower-one"><i></i><b></b><span></span></div>
-        <div class="flower flower-two"><i></i><b></b><span></span></div>
-        <div class="flower flower-three"><i></i><b></b><span></span></div>
-        <div class="flower flower-four"><i></i><b></b><span></span></div>
-        <div class="flower flower-five"><i></i><b></b><span></span></div>
-        <div class="firefly f1"></div><div class="firefly f2"></div><div class="firefly f3"></div>
-        <div class="firefly f4"></div><div class="firefly f5"></div>
-      </div>
-      <div class="garden-horizon"></div>
+  <button id="mute" aria-label="Sound on/off">🔊</button>
+
+  <main id="main">
+    <!-- 3. Flowers -->
+    <section class="hero">
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <canvas id="flowerCanvas"></canvas>
+      <div id="tabs"></div>
     </section>
 
-    <section class="letter section" id="letter">
-      <div class="letter-inner reveal">
-        <p class="eyebrow">02 — A note from my heart</p>
-        <div class="tiny-star">✧</div>
-        <h2>For you, <em>Jyoti.</em></h2>
-        <p class="handwritten">If I could collect every little thing that makes a day beautiful, I'd probably find you hiding in every one of them.</p>
-        <p class="letter-body">Some people feel like a favourite song, some like a familiar sky. And then there are people who somehow make ordinary moments feel like a whole universe. This little corner of the internet is my way of keeping a few of those moments close.</p>
-        <p class="signature">— always, in every little universe <span>✦</span></p>
+    <!-- 4. Messages -->
+    <section class="messages">
+      <h2>Kuch dil ki baatein 💌</h2>
+      <div id="msgList"></div>
+    </section>
+
+    <!-- 5. Circular gallery -->
+    <section class="gallery">
+      <h2>Hamari yaadon ki galaxy ✨</h2>
+      <p class="hint">Kisi bhi photo par tap karo</p>
+      <div id="orbit"></div>
+      <div id="descCard">
+        <h3 id="descTitle">Ek photo chuno 💫</h3>
+        <p id="descText">Har photo ke saath mausam, music aur ek chhoti si yaad badal jayegi.</p>
       </div>
     </section>
 
-    <section class="memories section" id="memories">
-      <div class="memories-heading reveal">
-        <p class="eyebrow">03 — Little pieces of forever</p>
-        <h2>Our <em>constellations.</em></h2>
-        <p>Choose a memory. Let the universe take you there.</p>
-      </div>
-      <div class="memory-layout">
-        <div class="memory-orbit" aria-label="Memory gallery">
-          <button class="memory-card active" data-memory="0" aria-label="Memory one"><span class="memory-placeholder">I</span><small>01</small></button>
-          <button class="memory-card" data-memory="1" aria-label="Memory two"><span class="memory-placeholder">II</span><small>02</small></button>
-          <button class="memory-card" data-memory="2" aria-label="Memory three"><span class="memory-placeholder">III</span><small>03</small></button>
-          <button class="memory-card" data-memory="3" aria-label="Memory four"><span class="memory-placeholder">IV</span><small>04</small></button>
-          <button class="memory-card" data-memory="4" aria-label="Memory five"><span class="memory-placeholder">V</span><small>05</small></button>
-          <div class="orbit-ring"></div>
-        </div>
-        <article class="memory-note" id="memoryNote" aria-live="polite">
-          <p class="eyebrow" id="memoryNumber">MEMORY 01</p>
-          <h3 id="memoryTitle">A little beginning</h3>
-          <p id="memoryText">Every beautiful story has a moment that quietly becomes a favourite. This is one of ours.</p>
-          <span class="memory-date" id="memoryDate">A moment to keep</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="finale section">
-      <div class="finale-stars" aria-hidden="true">✦　·　✧　　　·　✦</div>
-      <p class="eyebrow">Until the next little adventure</p>
-      <h2>Wherever we are,<br><em>we share the same sky.</em></h2>
-      <p class="final-line">And that's a lovely place to begin.</p>
-      <a href="#garden" class="back-top">Back to our universe ↑</a>
-      <footer>made of stardust & little thoughts <span>✦</span></footer>
-    </section>
+    <footer>Made with ❤️ just for you</footer>
   </main>
-  <audio id="backgroundMusic" loop preload="none">
-    <source src="assets/your-song.mp3" type="audio/mpeg">
-  </audio>
+
   <script src="script.js"></script>
 </body>
 </html>
