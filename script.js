@@ -175,10 +175,8 @@ function runAscii(v) {
   addEventListener("resize", fit);
 
   function loop() {
-    if (introDone) return;
     try {
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.clearRect(0, 0, c.width, c.height);
       ctx.font = fs + "px monospace";
       ctx.textBaseline = "alphabetic";
       const cw = ctx.measureText("M").width;
@@ -211,7 +209,7 @@ function runAscii(v) {
         hi += (mx - hi) * 0.05;
         const range = Math.max(hi - lo, 30);
 
-        ctx.fillStyle = "#ffd1dc";
+        ctx.fillStyle = introDone ? "rgba(255, 209, 220, 0.30)" : "#ffd1dc";
         for (let y = 0; y < rows; y++) {
           let line = "";
           for (let x = 0; x < cols; x++) {
@@ -224,7 +222,7 @@ function runAscii(v) {
       }
     } catch (err) {
       console.error("ASCII intro error (Live Server se chalao):", err);
-      endIntro();
+      console.error("ASCII canvas rendering paused:", err);
       return;
     }
     requestAnimationFrame(loop);
