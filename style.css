@@ -605,3 +605,111 @@ footer { text-align: center; padding: 60px 16px 80px; color: rgba(255, 255, 255,
 @media (prefers-reduced-motion: reduce) {
   .bg-layer, .scene-beams, .portal, .scene-light, #gardenHint { animation: none; }
 }
+
+
+/* =====================================================
+   ASCII UNIVERSE — isolated overlay, never competes with garden canvas
+   ===================================================== */
+#ascii {
+  position: fixed;
+  inset: 0;
+  z-index: 108;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .55s ease, visibility .55s ease;
+}
+body.intro-playing #ascii,
+body.ascii-open #ascii {
+  opacity: 1;
+  visibility: visible;
+}
+body.ascii-open #ascii {
+  z-index: 109;
+  opacity: .92;
+}
+body.intro-playing #ascii { z-index: 91; }
+
+#asciiTab {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 125;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 209, 220, .35);
+  border-radius: 999px;
+  color: #ffe8f0;
+  background: rgba(18, 8, 22, .72);
+  font: 500 12px "Poppins", sans-serif;
+  letter-spacing: .4px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 22px rgba(255, 150, 200, .12);
+}
+#asciiTab:hover { background: rgba(80, 35, 68, .82); }
+
+#asciiPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(76px, env(safe-area-inset-top)) 20px 24px;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 42%, rgba(45, 15, 48, .34), rgba(3, 2, 10, .84) 75%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+body.ascii-open #asciiPanel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.ascii-panel-head {
+  position: relative;
+  z-index: 112;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(900px, 100%);
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 220, 238, .18);
+  border-radius: 18px;
+  background: rgba(12, 6, 20, .72);
+  backdrop-filter: blur(12px);
+}
+.ascii-kicker { color: #f3a9cc; font-size: 10px; letter-spacing: 3px; }
+.ascii-panel-head h2 { margin-top: 4px; font-size: clamp(22px, 4vw, 34px); }
+#closeAscii {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  color: white;
+  background: rgba(255,255,255,.08);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ascii-caption {
+  position: relative;
+  z-index: 112;
+  margin: 14px 0 0;
+  color: rgba(255, 230, 240, .72);
+  font-size: 13px;
+  text-align: center;
+}
+body.ascii-open #main { filter: blur(1.5px); }
+@media (max-width: 600px) {
+  #asciiTab { top: 12px; left: 12px; padding: 9px 12px; font-size: 11px; }
+  #asciiPanel { padding: max(68px, env(safe-area-inset-top)) 12px 18px; }
+  .ascii-panel-head { padding: 12px; }
+}
