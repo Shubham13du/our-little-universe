@@ -77,6 +77,29 @@ document.title = CONFIG.title;
 $("#title").textContent = CONFIG.title;
 $("#subtitle").textContent = CONFIG.subtitle;
 
+
+/* =====================================================
+   ASCII UNIVERSE PANEL
+   ASCII canvas intro mein bhi dikhega, main page par sirf panel open hone par.
+   ===================================================== */
+const asciiTab = $("#asciiTab");
+const asciiPanel = $("#asciiPanel");
+const closeAscii = $("#closeAscii");
+
+function setAsciiOpen(open) {
+  document.body.classList.toggle("ascii-open", open);
+  asciiTab.setAttribute("aria-expanded", String(open));
+  asciiPanel.setAttribute("aria-hidden", String(!open));
+  if (open) closeAscii.focus();
+  else asciiTab.focus();
+}
+
+asciiTab.addEventListener("click", () => setAsciiOpen(true));
+closeAscii.addEventListener("click", () => setAsciiOpen(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("ascii-open")) setAsciiOpen(false);
+});
+
 /* =====================================================
    MUSIC
    ===================================================== */
@@ -143,6 +166,7 @@ function startIntro() {
   v.addEventListener("ended", endIntro, { once: true });
   v.addEventListener("error", endIntro, { once: true });
   $("#skip").addEventListener("click", endIntro);
+  document.body.classList.add("intro-playing");
   $("#intro").classList.add("show");
 
   v.play().then(() => runAscii(v)).catch(endIntro);
@@ -151,6 +175,7 @@ function startIntro() {
 function endIntro() {
   if (introDone) return;
   introDone = true;
+  document.body.classList.remove("intro-playing");
   const v = $("#introVideo");
   v.pause();
   $("#intro").classList.add("out");
@@ -175,7 +200,6 @@ function runAscii(v) {
   addEventListener("resize", fit);
 
   function loop() {
-    if (introDone) return;
     try {
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
@@ -211,7 +235,7 @@ function runAscii(v) {
         hi += (mx - hi) * 0.05;
         const range = Math.max(hi - lo, 30);
 
-        ctx.fillStyle = "#ffd1dc";
+        ctx.fillStyle = "rgba(255, 209, 220, 0.88)";
         for (let y = 0; y < rows; y++) {
           let line = "";
           for (let x = 0; x < cols; x++) {
@@ -224,7 +248,7 @@ function runAscii(v) {
       }
     } catch (err) {
       console.error("ASCII intro error (Live Server se chalao):", err);
-      endIntro();
+      console.error("ASCII rendering paused.");
       return;
     }
     requestAnimationFrame(loop);
