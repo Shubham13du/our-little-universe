@@ -157,19 +157,22 @@ let introDone = false;
 
 $("#gate").addEventListener("click", startIntro, { once: true });
 
+/* Open straight into the garden. The ASCII video is no longer an automatic intro;
+   the separate ASCII Universe tab remains available on demand. */
 function startIntro() {
   $("#gate").classList.add("hide");
   setTimeout(() => ($("#gate").style.display = "none"), 900);
-
+  introDone = true;
+  document.body.classList.remove("intro-playing", "locked");
+  document.body.classList.add("ready");
+  $("#intro").classList.remove("show");
+  $("#intro").style.display = "none";
   const v = $("#introVideo");
-  v.src = CONFIG.introVideo;
-  v.addEventListener("ended", endIntro, { once: true });
-  v.addEventListener("error", endIntro, { once: true });
-  $("#skip").addEventListener("click", endIntro);
-  document.body.classList.add("intro-playing");
-  $("#intro").classList.add("show");
-
-  v.play().then(() => runAscii(v)).catch(endIntro);
+  v.pause();
+  v.removeAttribute("src");
+  v.load();
+  window.scrollTo(0, 0);
+  playSong(CONFIG.base.song);
 }
 
 function endIntro() {
