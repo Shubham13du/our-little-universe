@@ -61,69 +61,6 @@ body.locked { overflow: hidden; height: 100vh; }
   50% { transform: scale(1.08); opacity: 1; }
 }
 
-
-/* ---------- Persistent ASCII atmosphere ---------- */
-#ascii {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.8s ease;
-  filter: drop-shadow(0 0 5px rgba(255, 190, 220, 0.22));
-  animation: asciiBreath 8s ease-in-out infinite;
-}
-body.ready #ascii { opacity: 0; }
-body.ascii-open #ascii { opacity: 1; z-index: 131; filter: drop-shadow(0 0 8px rgba(255,190,220,.4)); }
-#asciiTab {
-  position: fixed; top: 14px; left: 14px; z-index: 125;
-  padding: 11px 17px; border-radius: 999px;
-  border: 1px solid rgba(255,190,220,.38);
-  background: rgba(24,8,25,.58); color: #ffe5ef;
-  font: 500 13px "Poppins", sans-serif; letter-spacing: .4px;
-  backdrop-filter: blur(12px); cursor: pointer;
-  box-shadow: 0 0 22px rgba(255,120,160,.12);
-  opacity: 0; pointer-events: none; transition: opacity .6s, background .3s;
-}
-body.ready #asciiTab { opacity: 1; pointer-events: auto; }
-#asciiTab:hover { background: rgba(110,35,75,.78); }
-#asciiPanel {
-  position: fixed; inset: 0; z-index: 130; display: flex;
-  flex-direction: column; align-items: center; justify-content: center;
-  padding: 90px 24px 32px; text-align: center;
-  background: radial-gradient(ellipse at center, rgba(36,9,35,.48), rgba(2,1,10,.94));
-  backdrop-filter: blur(2px); opacity: 0; visibility: hidden;
-  pointer-events: none; transition: opacity .55s, visibility .55s;
-}
-body.ascii-open #asciiPanel { opacity: 1; visibility: visible; pointer-events: auto; }
-.ascii-panel-head { position: absolute; top: 25px; left: 28px; right: 28px; display:flex; align-items:center; justify-content:space-between; text-align:left; }
-.ascii-panel-head h2 { color:#ffe5ef; font: 600 clamp(22px,4vw,34px) "Playfair Display",serif; margin-top:5px; text-shadow:0 0 22px rgba(255,120,180,.45); }
-.ascii-kicker { color:#ff9ec4; font: 11px "Poppins",sans-serif; letter-spacing:3px; }
-#closeAscii { width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:white; font-size:30px; cursor:pointer; }
-.ascii-caption { margin-top: min(65vh,560px); color:rgba(255,225,238,.78); font:18px "Caveat",cursive; text-shadow:0 0 12px #ff78a0; }
-body.ascii-open { overflow:hidden; }
-@media(max-width:600px) {
-  #asciiTab { top:12px; left:12px; padding:9px 12px; font-size:11px; }
-  .ascii-panel-head { left:18px; right:18px; top:20px; }
-  .ascii-caption { margin-top:55vh; }
-}
-#intro {
-  background: transparent;
-}
-#intro.show { background: rgba(0, 0, 0, 0.96); }
-#intro.out { background: transparent; }
-@keyframes asciiBreath {
-  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 190, 220, 0.16)); }
-  50% { filter: drop-shadow(0 0 9px rgba(255, 190, 220, 0.30)); }
-}
-@media (max-width: 600px) {
-  #ascii { opacity: 0; }
-  body.ascii-open #ascii { opacity: .9; }
-}
-
 /* ---------- Intro ---------- */
 #intro {
   position: fixed;
@@ -136,6 +73,7 @@ body.ascii-open { overflow:hidden; }
 }
 #intro.show { opacity: 1; pointer-events: auto; }
 #intro.out { opacity: 0; pointer-events: none; }
+#ascii { width: 100%; height: 100%; display: block; }
 #introVideo {
   position: absolute;
   width: 1px;
@@ -184,41 +122,90 @@ body.ready #main { opacity: 1; }
 
 h1, h2, h3 { font-family: "Playfair Display", serif; margin: 0; }
 
-/* Hero */
+/* =====================================================
+   HERO = MAGICAL FLOWER GARDEN
+   Canvas poore section ko bharta hai, text uske upar tairta hai.
+   ===================================================== */
 .hero {
+  position: relative;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 64px 16px 24px;
+  min-height: 100svh;
+  overflow: hidden;
   text-align: center;
 }
+
+#flowerCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  cursor: pointer;
+  touch-action: pan-y;           /* upar-neeche scroll chalta rahe, tap/hover garden handle kare */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 64px 16px 0;
+  pointer-events: none;          /* touch/hover seedha garden tak pahunche */
+}
+
 .hero h1 {
   font-size: clamp(32px, 7vw, 64px);
   background: linear-gradient(90deg, #fff, rgb(var(--accent)), #fff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.55));
 }
-.hero p { margin: 10px 0 0; color: rgba(255, 255, 255, 0.7); font-weight: 300; }
 
-#flowerCanvas {
-  width: 100%;
-  max-width: 720px;
-  height: 58vh;
-  margin-top: 10px;
-  touch-action: pan-y;
-  cursor: grab;
+.hero .hero-copy p {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 300;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 }
-#flowerCanvas:active { cursor: grabbing; }
+
+.hero-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+#gardenHint {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+  animation: hintFade 4s ease-in-out infinite;
+}
+@keyframes hintFade {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
 
 #tabs {
   display: flex;
   gap: 8px;
+  width: max-content;
   max-width: 100%;
   overflow-x: auto;
-  padding: 10px 6px;
+  padding: 6px;
   scrollbar-width: none;
+  pointer-events: auto;
 }
 #tabs::-webkit-scrollbar { display: none; }
 #tabs button {
@@ -226,14 +213,16 @@ h1, h2, h3 { font-family: "Playfair Display", serif; margin: 0; }
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   color: #fff;
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: all 0.3s ease;
 }
+#tabs button:hover { background: rgba(255, 255, 255, 0.14); }
 #tabs button.active {
   background: rgba(var(--accent), 0.35);
   border-color: rgb(var(--accent));
@@ -606,11 +595,13 @@ h1, h2, h3 { font-family: "Playfair Display", serif; margin: 0; }
 footer { text-align: center; padding: 60px 16px 80px; color: rgba(255, 255, 255, 0.5); font-size: 14px; }
 
 @media (max-width: 700px) {
-  #flowerCanvas { height: 52vh; }
+  .hero-copy { padding-top: 58px; }
+  #gardenHint { font-size: 11.5px; letter-spacing: 1px; }
+  #tabs button { padding: 7px 13px; font-size: 12px; }
   .scene { height: clamp(380px, 64vh, 520px); border-radius: 24px; }
   .memory-info { min-height: 250px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-layer, .scene-beams, .portal, .scene-light { animation: none; }
+  .bg-layer, .scene-beams, .portal, .scene-light, #gardenHint { animation: none; }
 }
