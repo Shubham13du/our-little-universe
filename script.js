@@ -547,6 +547,7 @@ $("#nextBtn").addEventListener("click", () => { lastInteract = performance.now()
 stage.addEventListener("pointerdown", (e) => {
   if (e.pointerType === "mouse" && e.button !== 0) return;
   gDrag = true;
+  window.dispatchEvent(new CustomEvent("memorydrag", { detail: { active: true } }));
   gMoved = false;
   gLastX = gStartX = e.clientX;
   gLastT = performance.now();
@@ -575,6 +576,7 @@ stage.addEventListener("pointermove", (e) => {
 function endDrag() {
   if (!gDrag) return;
   gDrag = false;
+  window.dispatchEvent(new CustomEvent("memorydrag", { detail: { active: false } }));
   stage.classList.remove("dragging");
   const now = performance.now();
   lastInteract = now;
@@ -707,6 +709,7 @@ function commit(i, instant) {
   dots.forEach((d, k) => d.classList.toggle("active", k === i));
   showInfo(i, instant);
   if (sceneInView) applyEnvironment(i);
+  window.dispatchEvent(new CustomEvent("memorychange", { detail: { index: i, scene: M[i].scene || "sparkles" } }));
 }
 
 /* ---- scene particles ---- */
