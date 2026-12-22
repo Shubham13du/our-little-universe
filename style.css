@@ -826,3 +826,63 @@ body::after{
 @keyframes deepStarPulse{from{opacity:.42}to{opacity:.82}}
 @keyframes nebulaVoyage{from{transform:translate3d(-2%,-1%,0) scale(.96)}to{transform:translate3d(2%,1.5%,0) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+
+
+/* =====================================================
+   SPACE VOYAGE — distant planet, passing star streaks,
+   and layered depth to make the page feel like a journey.
+   ===================================================== */
+#spaceVoyage{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  contain:strict;opacity:.9;
+}
+.space-planet{
+  position:absolute;width:clamp(150px,24vw,330px);aspect-ratio:1;
+  right:-7vw;top:13vh;border-radius:50%;
+  background:
+    radial-gradient(ellipse at 28% 24%,rgba(255,226,255,.85),transparent 5%),
+    radial-gradient(ellipse at 32% 30%,rgba(180,150,255,.8),transparent 18%),
+    radial-gradient(ellipse at 42% 42%,#7755b5 0%,#35235f 38%,#11152f 72%,#070a18 100%);
+  box-shadow:inset -24px -16px 38px rgba(0,0,0,.72),inset 9px 7px 22px rgba(255,220,255,.18),0 0 70px rgba(119,91,220,.2);
+  opacity:.48;filter:saturate(.8);
+  animation:planetFloat 34s ease-in-out infinite alternate;
+}
+.space-planet-ring{
+  position:absolute;width:clamp(210px,34vw,450px);height:clamp(55px,9vw,110px);
+  right:-12vw;top:calc(13vh + clamp(45px,8vw,105px));
+  border:2px solid rgba(193,169,255,.2);border-left-color:rgba(224,204,255,.42);
+  border-bottom-color:rgba(111,160,255,.18);border-radius:50%;
+  transform:rotate(-17deg);filter:blur(.3px);opacity:.55;
+  animation:ringDrift 34s ease-in-out infinite alternate;
+}
+.space-streaks,.space-dust{
+  position:absolute;inset:-30%;background-repeat:repeat;
+  will-change:transform;transform:translateZ(0);
+}
+.space-streaks{
+  opacity:.22;
+  background-image:
+   linear-gradient(105deg,transparent 0 48%,rgba(188,211,255,.55) 49%,transparent 50%),
+   linear-gradient(105deg,transparent 0 48%,rgba(255,220,255,.45) 49%,transparent 50%);
+  background-size:370px 520px,610px 740px;background-position:0 0,140px 220px;
+  animation:starPass 42s linear infinite;
+  mask-image:linear-gradient(to bottom,transparent,black 18%,black 82%,transparent);
+}
+.space-dust{
+  opacity:.28;
+  background-image:radial-gradient(1px 1px at 20% 30%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 70% 65%,#c9d8ff 98%,transparent),radial-gradient(1px 1px at 45% 85%,#f4d9ff 98%,transparent);
+  background-size:190px 210px,270px 290px,330px 350px;
+  animation:dustFloat 70s linear infinite;
+}
+@keyframes planetFloat{from{transform:translate3d(0,0,0) rotate(-4deg)}to{transform:translate3d(-4vw,5vh,0) rotate(5deg)}}
+@keyframes ringDrift{from{transform:translate3d(0,0,0) rotate(-17deg)}to{transform:translate3d(-4vw,5vh,0) rotate(-10deg)}}
+@keyframes starPass{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(-5%,8%,0)}}
+@keyframes dustFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(-3%,4%,0)}}
+@media(max-width:700px){
+ .space-planet{right:-25vw;top:11vh;opacity:.34}
+ .space-planet-ring{right:-32vw;top:calc(11vh + 48px);opacity:.38}
+ .space-streaks{opacity:.12}
+}
+@media(prefers-reduced-motion:reduce){
+ .space-planet,.space-planet-ring,.space-streaks,.space-dust{animation:none!important}
+}
