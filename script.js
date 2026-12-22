@@ -201,8 +201,7 @@ function runAscii(v) {
 
   function loop() {
     try {
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.clearRect(0, 0, c.width, c.height);
       ctx.font = fs + "px monospace";
       ctx.textBaseline = "alphabetic";
       const cw = ctx.measureText("M").width;
