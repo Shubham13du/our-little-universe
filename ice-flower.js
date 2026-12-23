@@ -17,43 +17,31 @@ var nameLetters="JYOTISHUBHAM".split("");
 var nameColors=["#9eeaff","#c8a6ff","#ffb6df","#a9ffe2","#ffe3a6","#a9c8ff","#e8b5ff","#a7f0ff","#ffc1d8","#c7ffbd","#ffd39b","#b9c4ff"];
 function drawNameSequence(sec){
   var begin=2.8,step=.88,elapsed=sec-begin;
-  var letterW=Math.min(25,Math.max(17,w*.035)),gap=letterW*.88;
+  var letterW=Math.min(43,Math.max(27,w*.061)),gap=letterW*.88;
   var line1="JYOTI",line2="SHUBHAM",maxChars=7;
-  var right=w-Math.max(18,w*.045),top=Math.max(28,h*.13);
-  var blockW=(maxChars-1)*gap+letterW;
-  var left=right-blockW;
+  var blockW=(maxChars-1)*gap+letterW,left=(w-blockW)/2,top=Math.max(34,h*.16);
   var rows=[line1,line2],idx=0;
   ctx.save();
+  var panelW=Math.min(w-22,blockW+34),panelH=letterW*2.85;
+  ctx.fillStyle="rgba(4,12,32,.48)";ctx.strokeStyle="rgba(207,232,255,.22)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect((w-panelW)/2,top-letterW*.68,panelW,panelH,14);ctx.fill();ctx.stroke();
   ctx.textAlign="center";ctx.textBaseline="middle";
   rows.forEach(function(word,row){
     for(var j=0;j<word.length;j++,idx++){
-      var local=elapsed-idx*step;
-      if(local<.48)continue;
-      var x=left+(maxChars-word.length)*gap/2+j*gap;
-      var y=top+row*(letterW*1.72);
-      var color=nameColors[idx%nameColors.length];
-      var fade=ease(.48,.72,local);
-      ctx.save();ctx.globalAlpha=fade;
-      ctx.shadowColor=color;ctx.shadowBlur=12;
-      ctx.font="600 "+letterW+"px Georgia,serif";
-      ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.35)";
-      ctx.strokeText(word[j],x,y);
-      ctx.fillStyle=color;ctx.fillText(word[j],x,y);
-      ctx.restore();
+      var local=elapsed-idx*step;if(local<.48)continue;
+      var x=left+(maxChars-word.length)*gap/2+j*gap,y=top+row*(letterW*1.38);
+      var color=nameColors[idx%nameColors.length],fade=ease(.48,.72,local);
+      ctx.save();ctx.globalAlpha=fade;ctx.shadowColor=color;ctx.shadowBlur=18;
+      ctx.font="700 "+letterW+"px Georgia,serif";ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.42)";
+      ctx.strokeText(word[j],x,y);ctx.fillStyle=color;ctx.fillText(word[j],x,y);ctx.restore();
     }
   });
-  // A fresh, differently tinted ice flower blooms at the lake centre
-  // before each letter travels into its final place.
   var active=Math.floor(elapsed/step);
   if(elapsed>=0&&active<nameLetters.length){
     var local=elapsed-active*step;
     if(local<.78){
-      var tint=nameColors[active%nameColors.length];
-      ctx.save();
-      ctx.filter="hue-rotate("+(active*31)+"deg) saturate(1.5) brightness(1.12)";
-      ctx.globalAlpha=1-ease(.55,.82,local);
-      flower(w*.5,h*.61,local*3.1);
-      ctx.restore();
+      ctx.save();ctx.filter="hue-rotate("+(active*31)+"deg) saturate(1.5) brightness(1.12)";
+      ctx.globalAlpha=1-ease(.55,.82,local);flower(w*.5,h*.61,local*3.1);ctx.restore();
       var pulse=1+Math.sin(local*13)*.08;
       glow(w*.5,h*.61,Math.min(w,h)*.25*pulse,"rgba(145,210,255,A)",.12*(1-local/.9));
     }
