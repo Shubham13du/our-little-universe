@@ -12,6 +12,55 @@ function resize(){var r=stage.getBoundingClientRect();w=Math.max(1,r.width);h=Ma
 function glow(x,y,r,color,alpha){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color.replace("A",String(alpha)));g.addColorStop(1,color.replace("A","0"));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
 function petal(cx,cy,a,len,width,open,i){ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.scale(open,1-open*.22);var g=ctx.createLinearGradient(0,0,0,-len);g.addColorStop(0,"rgba(112,178,235,.28)");g.addColorStop(.45,i%3===0?"rgba(224,247,255,.76)":"rgba(165,218,255,.66)");g.addColorStop(1,"rgba(245,253,255,.9)");ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-width*.9,-len*.22,-width*.72,-len*.82,0,-len);ctx.bezierCurveTo(width*.72,-len*.82,width*.9,-len*.22,0,0);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(238,250,255,.68)";ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.moveTo(0,-4);ctx.quadraticCurveTo(width*.08,-len*.48,0,-len*.94);ctx.strokeStyle="rgba(255,255,255,.58)";ctx.lineWidth=.8;ctx.stroke();ctx.restore();}
 function flower(cx,cy,t){var open=ease(.55,2.2,t),fade=1-ease(9.7,11.7,t),r=Math.min(w,h)*.19;ctx.save();ctx.globalAlpha=fade;for(var i=0;i<17;i++){var stagger=ease(.68+i*.018,1.8+i*.018,t);petal(cx,cy,i*TAU/17+t*.025,r*(.75+stagger*.42),r*.29,open*stagger,i);}var heart=ctx.createRadialGradient(cx-3,cy-5,1,cx,cy,15);heart.addColorStop(0,"#fff");heart.addColorStop(.45,"#b9eaff");heart.addColorStop(1,"#477cb8");ctx.fillStyle=heart;ctx.beginPath();ctx.arc(cx,cy,8+open*5,0,TAU);ctx.fill();ctx.restore();}
+
+var nameLetters="JYOTISHUBHAM".split("");
+var nameColors=["#9eeaff","#c8a6ff","#ffb6df","#a9ffe2","#ffe3a6","#a9c8ff","#e8b5ff","#a7f0ff","#ffc1d8","#c7ffbd","#ffd39b","#b9c4ff"];
+function drawNameSequence(sec){
+  var begin=2.8,step=.88,elapsed=sec-begin;
+  var letterW=Math.min(25,Math.max(17,w*.035)),gap=letterW*.88;
+  var line1="JYOTI",line2="SHUBHAM",maxChars=7;
+  var right=w-Math.max(18,w*.045),top=Math.max(28,h*.13);
+  var blockW=(maxChars-1)*gap+letterW;
+  var left=right-blockW;
+  var rows=[line1,line2],idx=0;
+  ctx.save();
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  rows.forEach(function(word,row){
+    for(var j=0;j<word.length;j++,idx++){
+      var local=elapsed-idx*step;
+      if(local<.48)continue;
+      var x=left+(maxChars-word.length)*gap/2+j*gap;
+      var y=top+row*(letterW*1.72);
+      var color=nameColors[idx%nameColors.length];
+      var fade=ease(.48,.72,local);
+      ctx.save();ctx.globalAlpha=fade;
+      ctx.shadowColor=color;ctx.shadowBlur=12;
+      ctx.font="600 "+letterW+"px Georgia,serif";
+      ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.35)";
+      ctx.strokeText(word[j],x,y);
+      ctx.fillStyle=color;ctx.fillText(word[j],x,y);
+      ctx.restore();
+    }
+  });
+  // A fresh, differently tinted ice flower blooms at the lake centre
+  // before each letter travels into its final place.
+  var active=Math.floor(elapsed/step);
+  if(elapsed>=0&&active<nameLetters.length){
+    var local=elapsed-active*step;
+    if(local<.78){
+      var tint=nameColors[active%nameColors.length];
+      ctx.save();
+      ctx.filter="hue-rotate("+(active*31)+"deg) saturate(1.5) brightness(1.12)";
+      ctx.globalAlpha=1-ease(.55,.82,local);
+      flower(w*.5,h*.61,local*3.1);
+      ctx.restore();
+      var pulse=1+Math.sin(local*13)*.08;
+      glow(w*.5,h*.61,Math.min(w,h)*.25*pulse,"rgba(145,210,255,A)",.12*(1-local/.9));
+    }
+  }
+  ctx.restore();
+}
+
 function draw(ms){var sec=(ms/1000)%16.37,cx=w*.5,cy=h*.61;
 var sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#071329");sky.addColorStop(.55,"#13264a");sky.addColorStop(1,"#182d48");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
 var aur=ease(5.65,7.3,sec)*(1-ease(10.2,12.5,sec));ctx.save();ctx.globalAlpha=.36*aur;
@@ -27,7 +76,7 @@ var falling=ease(0,.52,sec),returning=ease(12,15.2,sec),crystalY=(-h*.08+(cy-h*.
 if(crystalAlpha>.01){ctx.save();ctx.globalAlpha=crystalAlpha;ctx.translate(cx,crystalY);ctx.rotate(.16);var s=Math.min(w,h)*.075;ctx.beginPath();ctx.moveTo(0,-s*1.8);ctx.lineTo(s*.52,-s*.35);ctx.lineTo(s*.28,s*1.3);ctx.lineTo(-s*.28,s*1.3);ctx.lineTo(-s*.52,-s*.35);ctx.closePath();var cg=ctx.createLinearGradient(-s,0,s,0);cg.addColorStop(0,"#4c8fc4");cg.addColorStop(.45,"#f3fdff");cg.addColorStop(1,"#5b9fd4");ctx.fillStyle=cg;ctx.fill();ctx.strokeStyle="rgba(255,255,255,.9)";ctx.stroke();ctx.restore();}
 var frost=ease(.8,4,sec)*(1-ease(10.1,12,sec));ctx.save();ctx.translate(cx,cy+5);ctx.globalAlpha=.48*frost;ctx.strokeStyle="#bfeaff";ctx.lineWidth=1;for(k=0;k<9;k++){var a=k*TAU/9;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*w*.28,Math.sin(a)*h*.22);ctx.stroke();for(j=1;j<4;j++){var q=j/4,xx=Math.cos(a)*w*.28*q,yy=Math.sin(a)*h*.22*q;[-1,1].forEach(function(side){ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+Math.cos(a+side*.8)*9,yy+Math.sin(a+side*.8)*9);ctx.stroke();});}}ctx.restore();
 snow.forEach(function(p){if(!reduced){p.y+=p.v*.0018;p.x+=Math.sin(sec*.45+p.p)*.0005;}if(p.y>1.02)p.y=-.02;ctx.fillStyle="rgba(231,246,255,"+(.35+.45*(.5+.5*Math.sin(sec*2+p.p)))+")";ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r,0,TAU);ctx.fill();});
-if(sec>9.7&&sec<15.3){var amount=ease(9.7,11.5,sec)*(1-ease(14.7,15.3,sec)),scatter=1-ease(12,15,sec);ctx.save();ctx.globalCompositeOperation="lighter";for(var n=0;n<90;n++){var angle=n*2.399,rad=(.12+((n*37)%100)/100*.45)*Math.min(w,h);ctx.fillStyle="rgba(190,232,255,"+(amount*.75)+")";ctx.fillRect(cx+Math.cos(angle+sec*.2)*rad*scatter,cy+Math.sin(angle+sec*.2)*rad*.55*scatter,1.6,1.6);}ctx.restore();}
+if(sec>9.7&&sec<15.3){var amount=ease(9.7,11.5,sec)*(1-ease(14.7,15.3,sec)),scatter=1-ease(12,15,sec);ctx.save();ctx.globalCompositeOperation="lighter";for(var n=0;n<90;n++){var angle=n*2.399,rad=(.12+((n*37)%100)/100*.45)*Math.min(w,h);ctx.fillStyle="rgba(190,232,255,"+(amount*.75)+")";ctx.fillRect(cx+Math.cos(angle+sec*.2)*rad*scatter,cy+Math.sin(angle+sec*.2)*rad*.55*scatter,1.6,1.6);}ctx.restore();}drawNameSequence(sec);
 }
 function frame(now){if(!visible)return;draw(reduced?8500:now-start);if(!reduced)raf=requestAnimationFrame(frame);}
 function play(){cancelAnimationFrame(raf);start=performance.now();visible=true;if(reduced){draw(8500);return;}raf=requestAnimationFrame(frame);}
