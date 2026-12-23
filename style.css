@@ -886,3 +886,22 @@ body::after{
 @media(prefers-reduced-motion:reduce){
  .space-planet,.space-planet-ring,.space-streaks,.space-dust{animation:none!important}
 }
+
+
+/* ICE FLOWER — browser-native animated scene */
+.ice-bloom{position:relative;z-index:1;width:min(100% - 32px,1040px);margin:clamp(58px,9vw,110px) auto;padding:clamp(24px,5vw,48px);overflow:hidden;text-align:center;border:1px solid rgba(190,218,255,.18);border-radius:28px;background:linear-gradient(145deg,rgba(12,24,54,.66),rgba(35,24,67,.48));box-shadow:0 24px 90px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+.ice-bloom:before{content:"";position:absolute;inset:-40%;pointer-events:none;background:radial-gradient(ellipse at 18% 30%,rgba(108,181,255,.16),transparent 36%),radial-gradient(ellipse at 82% 65%,rgba(190,147,255,.14),transparent 38%);animation:iceNebula 18s ease-in-out infinite alternate}
+.ice-bloom-copy,.ice-stage,.ice-replay,.ice-credit{position:relative;z-index:1}
+.ice-kicker{font:500 10px/1.4 Poppins,sans-serif;letter-spacing:.28em;color:#b9dfff}
+.ice-bloom h2{margin:10px 0 8px;font:600 clamp(28px,5vw,44px)/1.15 "Playfair Display",serif;color:#f0f5ff;text-shadow:0 0 26px rgba(147,197,255,.35)}
+.ice-bloom-copy p{margin:0;color:rgba(225,235,255,.76);font:300 13px/1.7 Poppins,sans-serif}
+.ice-stage{width:100%;max-width:760px;margin:24px auto 0;aspect-ratio:16/9;min-height:220px;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#07152e 0%,#101e42 54%,#182d4c 100%);box-shadow:inset 0 0 55px rgba(126,177,255,.13),0 15px 45px rgba(0,0,0,.25)}
+#iceFlowerCanvas{display:block;width:100%;height:100%}
+.ice-stage-caption{position:absolute;left:10px;right:10px;bottom:12px;color:rgba(231,242,255,.72);font:italic 13px Caveat,cursive;pointer-events:none;text-shadow:0 1px 8px #061126}
+.ice-replay{margin:20px auto 0;padding:10px 18px;border:1px solid rgba(192,221,255,.32);border-radius:999px;background:rgba(140,181,255,.12);color:#eaf4ff;font:400 12px Poppins,sans-serif;cursor:pointer;transition:background .25s,transform .25s}
+.ice-replay:hover{background:rgba(140,181,255,.23);transform:translateY(-2px)}
+.ice-credit{margin:12px 0 0;color:rgba(211,225,248,.46);font:10px Poppins,sans-serif}
+.ice-credit a{color:rgba(201,224,255,.75);text-decoration:underline;text-underline-offset:3px}
+@keyframes iceNebula{from{transform:translate3d(-2%,-1%,0) scale(.95)}to{transform:translate3d(2%,1%,0) scale(1.05)}}
+@media(max-width:700px){.ice-bloom{width:calc(100% - 22px);padding:22px 13px;border-radius:22px;margin:58px auto}.ice-stage{min-height:210px;aspect-ratio:4/3;border-radius:15px}.ice-stage-caption{font-size:12px;bottom:8px}.ice-bloom-copy p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ice-bloom:before{animation:none}.ice-replay{transition:none}}
