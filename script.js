@@ -266,6 +266,7 @@ const fctx = fx.getContext("2d");
 let W = 0, H = 0;
 let stars = [];
 const ripples = [];
+const rippleBursts = [];
 let trail = [];
 const ptr = { x: -999, y: -999 };
 let lastTrail = { x: -999, y: -999 };
@@ -295,6 +296,13 @@ function initStars() {
 
 function addRipple(x, y, small) {
   ripples.push({ x, y, r: 0, life: 1, small: !!small });
+  const count = small ? 7 : 13;
+  const sparks = Array.from({ length: count }, () => ({
+    a: rnd(0, Math.PI * 2), speed: rnd(1.1, small ? 2.3 : 3.1),
+    size: rnd(1.1, 2.4), phase: rnd(0, 6.28)
+  }));
+  rippleBursts.push({ x, y, age: 0, life: 1, sparks });
+  if (rippleBursts.length > 12) rippleBursts.shift();
   if (ripples.length > 14) ripples.shift();
 }
 
@@ -361,7 +369,29 @@ function drawFx(t) {
   }
 
   // stars: float + repel + ripple push + spring back
-  const R = 140;
+    // Every pond ripple triggers a small magical starburst.
+  for (let i = rippleBursts.length - 1; i >= 0; i--) {
+    const b = rippleBursts[i];
+    b.age += 0.045; b.life = Math.max(0, 1 - b.age);
+    if (b.life <= 0) { rippleBursts.splice(i, 1); continue; }
+    const radius = (isMobile ? 13 : 19) + b.age * (isMobile ? 32 : 46);
+    fctx.save(); fctx.globalCompositeOperation = "lighter"; fctx.globalAlpha = b.life;
+    const flash = fctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 15 + b.age * 8);
+    flash.addColorStop(0, "rgba(255,255,255,.95)");
+    flash.addColorStop(.28, `rgba(${rgb},.75)`); flash.addColorStop(1, `rgba(${rgb},0)`);
+    fctx.fillStyle = flash; fctx.beginPath(); fctx.arc(b.x, b.y, 15 + b.age * 8, 0, Math.PI * 2); fctx.fill();
+    for (const p of b.sparks) {
+      const dist = radius * p.speed * .55, px = b.x + Math.cos(p.a) * dist, py = b.y + Math.sin(p.a) * dist;
+      fctx.fillStyle = p.phase > 3 ? "rgba(255,255,255,.95)" : `rgba(${rgb},.95)`;
+      fctx.beginPath(); fctx.arc(px, py, p.size * (1 - b.age * .35), 0, Math.PI * 2); fctx.fill();
+      fctx.strokeStyle = `rgba(255,255,255,${b.life * .65})`; fctx.lineWidth = .8;
+      fctx.beginPath(); fctx.moveTo(b.x + Math.cos(p.a) * 5, b.y + Math.sin(p.a) * 5);
+      fctx.lineTo(b.x + Math.cos(p.a) * (dist + 3), b.y + Math.sin(p.a) * (dist + 3)); fctx.stroke();
+    }
+    fctx.restore();
+  }
+
+const R = 140;
   for (const s of stars) {
     s.hy -= s.d * 0.12;
     if (s.hy < -10) {
