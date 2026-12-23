@@ -905,3 +905,24 @@ body::after{
 @keyframes iceNebula{from{transform:translate3d(-2%,-1%,0) scale(.95)}to{transform:translate3d(2%,1%,0) scale(1.05)}}
 @media(max-width:700px){.ice-bloom{width:calc(100% - 22px);padding:22px 13px;border-radius:22px;margin:58px auto}.ice-stage{min-height:210px;aspect-ratio:4/3;border-radius:15px}.ice-stage-caption{font-size:12px;bottom:8px}.ice-bloom-copy p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ice-bloom:before{animation:none}.ice-replay{transition:none}}
+
+
+/* MOVING NORTHERN LIGHTS — layered aurora curtains */
+#spaceVoyage .northern-lights{position:absolute;inset:-12% -25% 20%;pointer-events:none;overflow:hidden;opacity:.62;filter:blur(13px) saturate(1.25);transform:translateZ(0)}
+#spaceVoyage .northern-lights::before,#spaceVoyage .northern-lights::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 13% 68% at 18% 28%,rgba(75,255,194,.34),transparent 72%),
+    radial-gradient(ellipse 17% 78% at 38% 18%,rgba(71,221,255,.3),transparent 72%),
+    radial-gradient(ellipse 15% 72% at 61% 25%,rgba(153,112,255,.3),transparent 72%),
+    radial-gradient(ellipse 18% 74% at 82% 18%,rgba(77,255,193,.25),transparent 72%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 4%,#000 28%,#000 76%,transparent 98%);
+  mask-image:linear-gradient(to bottom,transparent 4%,#000 28%,#000 76%,transparent 98%);
+  animation:auroraSway 23s ease-in-out infinite alternate,auroraBreathe 8s ease-in-out infinite alternate;
+}
+#spaceVoyage .northern-lights::after{opacity:.7;filter:blur(20px);transform:scaleX(1.2) translateY(8%);animation:auroraSwayBack 31s ease-in-out infinite alternate,auroraBreathe 11s ease-in-out infinite alternate-reverse}
+@keyframes auroraSway{0%{transform:translate3d(-5%,2%,0) skewX(-8deg) scaleY(.88)}50%{transform:translate3d(2%,-3%,0) skewX(5deg) scaleY(1.08)}100%{transform:translate3d(7%,2%,0) skewX(-4deg) scaleY(.94)}}
+@keyframes auroraSwayBack{from{transform:translate3d(6%,3%,0) skewX(7deg) scaleY(1.1)}to{transform:translate3d(-6%,-2%,0) skewX(-6deg) scaleY(.9)}}
+@keyframes auroraBreathe{from{opacity:.48}to{opacity:1}}
+@media(max-width:700px){#spaceVoyage .northern-lights{opacity:.48;inset:-8% -48% 38%;filter:blur(17px)}}
+@media(prefers-reduced-motion:reduce){#spaceVoyage .northern-lights::before,#spaceVoyage .northern-lights::after{animation:none!important}}
