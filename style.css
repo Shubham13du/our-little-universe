@@ -926,3 +926,11 @@ body::after{
 @keyframes auroraBreathe{from{opacity:.48}to{opacity:1}}
 @media(max-width:700px){#spaceVoyage .northern-lights{opacity:.48;inset:-8% -48% 38%;filter:blur(17px)}}
 @media(prefers-reduced-motion:reduce){#spaceVoyage .northern-lights::before,#spaceVoyage .northern-lights::after{animation:none!important}}
+
+
+/* Star-portrait companion canvas (data-driven, no external libraries) */
+#companion{
+  position:fixed;left:0;top:0;z-index:60;
+  pointer-events:none;will-change:transform;
+  display:block;max-width:none;max-height:none;
+}
