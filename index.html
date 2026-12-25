@@ -12,7 +12,6 @@
 <body class="locked">
 
   <!-- Persistent ASCII artwork + galaxy effects -->
-  <canvas id="ascii" aria-hidden="true"></canvas>
   <canvas id="fx"></canvas>
 
   <!-- Deep-space voyage layers -->
@@ -40,6 +39,7 @@
 
   <button id="asciiTab" aria-expanded="false" aria-controls="asciiPanel">✦ ASCII Universe</button>
   <div id="asciiPanel" aria-hidden="true">
+    <canvas id="ascii" aria-hidden="true"></canvas>
     <div class="ascii-panel-head">
       <div><span class="ascii-kicker">A LITTLE UNIVERSE</span><h2>Our ASCII Memories ✦</h2></div>
       <button id="closeAscii" aria-label="Close ASCII view">×</button>
@@ -62,8 +62,6 @@
         <div class="aurora-ribbon ribbon-three"></div>
         <div class="aurora-stars"></div>
         <div class="aurora-horizon"></div>
-        <div class="aurora-mountain mountain-back"></div>
-        <div class="aurora-mountain mountain-front"></div>
       </div>
       <div class="aurora-caption">
         <span class="aurora-eyebrow">A WORLD BEYOND DISTANCE</span>
@@ -146,6 +144,5 @@
   <script src="companion.js"></script>
   <script src="script.js"></script>
   <script src="ice-flower.js"></script>
-  <script src="cinematic-flow.js"></script>
 </body>
 </html>
