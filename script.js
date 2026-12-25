@@ -85,13 +85,68 @@ $("#subtitle").textContent = CONFIG.subtitle;
 const asciiTab = $("#asciiTab");
 const asciiPanel = $("#asciiPanel");
 const closeAscii = $("#closeAscii");
+const asciiVideo = $("#introVideo");
+let stopAsciiRender = null;
+let asciiOpening = false;
 
 function setAsciiOpen(open) {
   document.body.classList.toggle("ascii-open", open);
   asciiTab.setAttribute("aria-expanded", String(open));
   asciiPanel.setAttribute("aria-hidden", String(!open));
-  if (open) closeAscii.focus();
-  else asciiTab.focus();
+  if (open) {
+    closeAscii.focus();
+    startAsciiUniverse();
+  } else {
+    stopAsciiUniverse();
+    asciiTab.focus();
+  }
+}
+
+async function startAsciiUniverse() {
+  if (asciiOpening) return;
+  asciiOpening = true;
+  try {
+    if (!asciiVideo.getAttribute("src")) {
+      asciiVideo.src = CONFIG.introVideo;
+      asciiVideo.load();
+    }
+    asciiVideo.muted = true;
+    asciiVideo.loop = true;
+    asciiVideo.playsInline = true;
+    await asciiVideo.play();
+    if (!document.body.classList.contains("ascii-open")) {
+      asciiVideo.pause();
+      return;
+    }
+    if (stopAsciiRender) stopAsciiRender();
+    stopAsciiRender = runAscii(asciiVideo);
+  } catch (err) {
+    console.error("ASCII Universe video could not start:", err);
+    const canvas = $("#ascii");
+    const ctx = canvas && canvas.getContext("2d");
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffd1dc";
+      ctx.font = "16px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("ASCII Universe is loading…", canvas.width / 2, canvas.height / 2);
+    }
+  } finally {
+    asciiOpening = false;
+  }
+}
+
+function stopAsciiUniverse() {
+  if (stopAsciiRender) {
+    stopAsciiRender();
+    stopAsciiRender = null;
+  }
+  asciiVideo.pause();
+  const canvas = $("#ascii");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
 }
 
 asciiTab.addEventListener("click", () => setAsciiOpen(true));
@@ -191,37 +246,43 @@ function endIntro() {
 
 function runAscii(v) {
   const c = $("#ascii");
-  const ctx = c.getContext("2d");
+  const ctx = c && c.getContext("2d");
+  if (!c || !ctx) return () => {};
   const off = document.createElement("canvas");
   const octx = off.getContext("2d", { willReadFrequently: true });
   const RAMP = " .,:;i1tfLCG08@";
-  const fs = isMobile ? 9 : 11;
-  let lo = 0, hi = 255, first = true;
+  const fs = isMobile ? 8 : 10;
+  let lo = 0, hi = 255, first = true, raf = 0, stopped = false;
 
-  function fit() { c.width = innerWidth; c.height = innerHeight; }
+  function fit() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    c.width = Math.max(1, Math.floor(innerWidth * dpr));
+    c.height = Math.max(1, Math.floor(innerHeight * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   fit();
-  addEventListener("resize", fit);
+  window.addEventListener("resize", fit);
 
   function loop() {
+    if (stopped) return;
     try {
-      ctx.clearRect(0, 0, c.width, c.height);
+      const width = innerWidth, height = innerHeight;
+      ctx.clearRect(0, 0, width, height);
       ctx.font = fs + "px monospace";
-      ctx.textBaseline = "alphabetic";
+      ctx.textBaseline = "top";
       const cw = ctx.measureText("M").width;
-      const ch = fs;
-      const cols = Math.floor(c.width / cw);
-      const rows = Math.floor(c.height / ch);
+      const ch = fs * 1.05;
+      const cols = Math.max(1, Math.floor(width / cw));
+      const rows = Math.max(1, Math.floor(height / ch));
       off.width = cols;
       off.height = rows;
-
       const vw = v.videoWidth, vh = v.videoHeight;
-      if (vw && vh) {
-        const dstA = c.width / c.height, srcA = vw / vh;
+      if (vw && vh && v.readyState >= 2) {
+        const dstA = cols / rows, srcA = vw / vh;
         let sx = 0, sy = 0, sw = vw, sh = vh;
         if (srcA > dstA) { sw = vh * dstA; sx = (vw - sw) / 2; }
         else { sh = vw / dstA; sy = (vh - sh) / 2; }
         octx.drawImage(v, sx, sy, sw, sh, 0, 0, cols, rows);
-
         const data = octx.getImageData(0, 0, cols, rows).data;
         const lum = new Float32Array(cols * rows);
         let mn = 255, mx = 0;
@@ -231,13 +292,11 @@ function runAscii(v) {
           if (l < mn) mn = l;
           if (l > mx) mx = l;
         }
-        // smooth contrast taaki flicker na ho
         if (first) { lo = mn; hi = mx; first = false; }
-        lo += (mn - lo) * 0.05;
-        hi += (mx - hi) * 0.05;
+        lo += (mn - lo) * 0.06;
+        hi += (mx - hi) * 0.06;
         const range = Math.max(hi - lo, 30);
-
-        ctx.fillStyle = "rgba(255, 209, 220, 0.88)";
+        ctx.fillStyle = "rgba(255, 209, 220, .94)";
         for (let y = 0; y < rows; y++) {
           let line = "";
           for (let x = 0; x < cols; x++) {
@@ -245,19 +304,27 @@ function runAscii(v) {
             n = Math.min(1, Math.max(0, n));
             line += RAMP[Math.floor(n * (RAMP.length - 1))];
           }
-          ctx.fillText(line, 0, (y + 1) * ch);
+          ctx.fillText(line, 0, y * ch);
         }
+      } else {
+        ctx.fillStyle = "rgba(255,209,220,.9)";
+        ctx.textAlign = "center";
+        ctx.fillText("✦  OUR LITTLE UNIVERSE  ✦", width / 2, height / 2);
+        ctx.textAlign = "left";
       }
     } catch (err) {
-      console.error("ASCII intro error (Live Server se chalao):", err);
-      console.error("ASCII rendering paused.");
-      return;
+      console.error("ASCII rendering error:", err);
     }
-    requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
   }
   loop();
+  return () => {
+    stopped = true;
+    cancelAnimationFrame(raf);
+    window.removeEventListener("resize", fit);
+    ctx.clearRect(0, 0, c.width, c.height);
+  };
 }
-
 /* =====================================================
    GALAXY + PHOTO TRAIL + POND REPEL (background canvas)
    ===================================================== */
