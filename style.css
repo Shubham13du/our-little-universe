@@ -660,7 +660,7 @@ body.intro-playing #ascii { z-index: 91; }
   align-items: center;
   padding: max(76px, env(safe-area-inset-top)) 20px 24px;
   color: #fff;
-  background: radial-gradient(ellipse at 50% 42%, rgba(45, 15, 48, .34), rgba(3, 2, 10, .84) 75%);
+  background: radial-gradient(ellipse at 50% 42%, rgba(45, 15, 48, .12), rgba(3, 2, 10, .22) 75%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
