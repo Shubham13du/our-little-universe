@@ -934,3 +934,102 @@ body::after{
   pointer-events:none;will-change:transform;
   display:block;max-width:none;max-height:none;
 }
+
+
+/* =====================================================
+   CINEMATIC NORTHERN LIGHTS LANDING
+   A dedicated opening scene that flows directly into the
+   existing interactive flower garden below.
+   ===================================================== */
+.aurora-landing{
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(390px,58svh,690px);
+  height:58svh;
+  overflow:hidden;
+  display:grid;
+  place-items:end center;
+  background:linear-gradient(180deg,#020817 0%,#061a2c 48%,#101a32 78%,#080b19 100%);
+}
+.aurora-sky{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:
+  radial-gradient(ellipse at 50% 8%,rgba(53,103,137,.2),transparent 48%),
+  radial-gradient(ellipse at 16% 48%,rgba(17,118,117,.16),transparent 42%),
+  radial-gradient(ellipse at 83% 40%,rgba(92,57,154,.18),transparent 44%);}
+.aurora-sky:before{
+  content:"";position:absolute;inset:-15%;
+  opacity:.8;
+  background-image:
+    radial-gradient(1px 1px at 8% 22%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 21% 61%,rgba(210,239,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 38% 17%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 57% 38%,rgba(220,255,247,.9) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 76% 19%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 91% 57%,rgba(215,220,255,.9) 98%,transparent);
+  background-size:230px 190px,310px 260px,270px 230px,360px 300px,290px 250px,330px 270px;
+  animation:auroraStarDrift 90s linear infinite,auroraStarPulse 5s ease-in-out infinite alternate;
+}
+.aurora-moon{
+  position:absolute;z-index:1;top:12%;right:16%;width:clamp(42px,6vw,78px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#fff 0%,#d9f5f2 38%,#9bbfd2 72%,rgba(155,191,210,.15) 100%);
+  box-shadow:0 0 28px rgba(179,240,237,.35),0 0 85px rgba(111,201,204,.18);
+  opacity:.78;
+}
+.aurora-ribbon{
+  position:absolute;z-index:2;left:-22%;top:-18%;width:145%;height:76%;
+  transform-origin:50% 0;
+  filter:blur(22px) saturate(1.35);
+  mix-blend-mode:screen;
+  opacity:.62;
+  will-change:transform,background-position;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 70%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 70%,transparent 100%);
+}
+.ribbon-one{
+  background:linear-gradient(108deg,transparent 8%,rgba(36,211,178,.05) 22%,rgba(59,246,199,.55) 36%,rgba(82,211,226,.4) 48%,rgba(155,119,255,.22) 60%,transparent 78%);
+  clip-path:polygon(0 0,100% 0,100% 55%,88% 48%,72% 65%,57% 44%,43% 68%,27% 47%,12% 62%,0 46%);
+  animation:auroraFlowOne 19s ease-in-out infinite alternate;
+}
+.ribbon-two{
+  top:-8%;height:86%;opacity:.46;filter:blur(30px) saturate(1.4);
+  background:linear-gradient(112deg,transparent 12%,rgba(65,180,255,.12) 27%,rgba(86,255,207,.42) 43%,rgba(126,160,255,.38) 58%,rgba(199,118,255,.18) 72%,transparent 88%);
+  clip-path:polygon(0 0,100% 0,100% 46%,83% 60%,68% 43%,51% 67%,36% 45%,20% 62%,0 42%);
+  animation:auroraFlowTwo 25s ease-in-out infinite alternate;
+}
+.ribbon-three{
+  top:5%;height:66%;opacity:.38;filter:blur(38px);
+  background:linear-gradient(105deg,transparent 8%,rgba(72,255,214,.3) 30%,rgba(115,142,255,.32) 52%,rgba(204,129,255,.22) 69%,transparent 88%);
+  clip-path:polygon(0 0,100% 0,100% 62%,80% 44%,63% 67%,47% 45%,30% 68%,14% 47%,0 59%);
+  animation:auroraFlowThree 31s ease-in-out infinite alternate;
+}
+.aurora-horizon{
+  position:absolute;z-index:3;left:-10%;right:-10%;bottom:13%;height:24%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(53,211,184,.22),transparent 68%);
+  filter:blur(24px);
+}
+.aurora-mountain{position:absolute;z-index:4;left:-4%;right:-4%;bottom:-1%;height:31%;background:#081323;clip-path:polygon(0 55%,10% 30%,18% 50%,30% 9%,40% 52%,52% 22%,63% 55%,75% 13%,86% 48%,95% 28%,100% 49%,100% 100%,0 100%);}
+.mountain-back{z-index:3;bottom:5%;height:27%;opacity:.68;background:#10263a;filter:drop-shadow(0 -10px 25px rgba(65,200,181,.12));}
+.mountain-front{background:linear-gradient(180deg,#0a1b2a,#050b18 72%);}
+.aurora-caption{
+  position:relative;z-index:5;width:min(760px,92%);padding:0 14px clamp(28px,5vh,54px);
+  text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.72);
+}
+.aurora-eyebrow{font-size:10px;letter-spacing:.34em;color:rgba(206,255,245,.82);}
+.aurora-caption p{margin:9px auto 0;max-width:560px;font:400 clamp(15px,2.4vw,22px)/1.5 "Playfair Display",serif;color:rgba(244,251,255,.94);}
+.aurora-scroll{display:inline-block;margin-top:15px;color:rgba(210,255,244,.8);font-size:22px;animation:auroraScroll 1.8s ease-in-out infinite;}
+@keyframes auroraFlowOne{0%{transform:translate3d(-3%,0,0) rotate(-5deg) scaleX(1.02);background-position:0 0}100%{transform:translate3d(5%,7%,0) rotate(4deg) scaleX(1.12);background-position:100% 0}}
+@keyframes auroraFlowTwo{0%{transform:translate3d(4%,-2%,0) rotate(4deg) scaleX(1.08)}100%{transform:translate3d(-5%,8%,0) rotate(-4deg) scaleX(.98)}}
+@keyframes auroraFlowThree{0%{transform:translate3d(-2%,3%,0) rotate(2deg) scaleX(1)}100%{transform:translate3d(6%,-3%,0) rotate(-3deg) scaleX(1.1)}}
+@keyframes auroraStarDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2%,3%,0)}}
+@keyframes auroraStarPulse{from{opacity:.45}to{opacity:.9}}
+@keyframes auroraScroll{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
+@media(max-width:700px){
+ .aurora-landing{height:54svh;min-height:370px;}
+ .aurora-ribbon{filter:blur(28px) saturate(1.25);height:68%;}
+ .ribbon-two{filter:blur(34px) saturate(1.3);}
+ .aurora-moon{right:13%;top:13%;}
+ .aurora-caption{padding-bottom:24px;}
+ .aurora-eyebrow{font-size:9px;letter-spacing:.25em;}
+}
+@media(prefers-reduced-motion:reduce){
+ .aurora-sky:before,.aurora-ribbon,.aurora-scroll{animation:none!important;}
+}
