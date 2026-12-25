@@ -68,7 +68,7 @@ snow.forEach(function(p){if(!reduced){p.y+=p.v*.0018;p.x+=Math.sin(sec*.45+p.p)*
 if(sec>9.7&&sec<15.3){var amount=ease(9.7,11.5,sec)*(1-ease(14.7,15.3,sec)),scatter=1-ease(12,15,sec);ctx.save();ctx.globalCompositeOperation="lighter";for(var n=0;n<90;n++){var angle=n*2.399,rad=(.12+((n*37)%100)/100*.45)*Math.min(w,h);ctx.fillStyle="rgba(190,232,255,"+(amount*.75)+")";ctx.fillRect(cx+Math.cos(angle+sec*.2)*rad*scatter,cy+Math.sin(angle+sec*.2)*rad*.55*scatter,1.6,1.6);}ctx.restore();}drawNameSequence(sec);
 }
 function frame(now){if(!visible)return;draw(now-start);raf=requestAnimationFrame(frame);}
-function play(){cancelAnimationFrame(raf);start=performance.now();visible=true;if(reduced){draw(12800);return;}raf=requestAnimationFrame(frame);}
+function play(){cancelAnimationFrame(raf);start=performance.now();visible=true;if(reduced){draw(4000);return;}raf=requestAnimationFrame(frame);}
 if(replay)replay.addEventListener("click",play);
 if(window.ResizeObserver){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}else{window.addEventListener("resize",resize,{passive:true});}
 if(window.IntersectionObserver){intersectionObserver=new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;if(visible){if(!reduced)play();}else{cancelAnimationFrame(raf);raf=0;}},{threshold:0.01});intersectionObserver.observe(stage);}
