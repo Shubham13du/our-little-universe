@@ -895,8 +895,8 @@ body::after{
 .ice-kicker{font:500 10px/1.4 Poppins,sans-serif;letter-spacing:.28em;color:#b9dfff}
 .ice-bloom h2{margin:10px 0 8px;font:600 clamp(28px,5vw,44px)/1.15 "Playfair Display",serif;color:#f0f5ff;text-shadow:0 0 26px rgba(147,197,255,.35)}
 .ice-bloom-copy p{margin:0;color:rgba(225,235,255,.76);font:300 13px/1.7 Poppins,sans-serif}
-.ice-stage{width:100%;max-width:760px;margin:24px auto 0;aspect-ratio:16/9;min-height:220px;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#07152e 0%,#101e42 54%,#182d4c 100%);box-shadow:inset 0 0 55px rgba(126,177,255,.13),0 15px 45px rgba(0,0,0,.25)}
-#iceFlowerCanvas{display:block;width:100%;height:100%}
+.ice-stage{position:relative;width:100%;max-width:760px;margin:24px auto 0;aspect-ratio:16/9;min-height:220px;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#07152e 0%,#101e42 54%,#182d4c 100%);box-shadow:inset 0 0 55px rgba(126,177,255,.13),0 15px 45px rgba(0,0,0,.25)}
+#iceFlowerCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none}
 .ice-stage-caption{position:absolute;left:10px;right:10px;bottom:12px;color:rgba(231,242,255,.72);font:italic 13px Caveat,cursive;pointer-events:none;text-shadow:0 1px 8px #061126}
 .ice-replay{margin:20px auto 0;padding:10px 18px;border:1px solid rgba(192,221,255,.32);border-radius:999px;background:rgba(140,181,255,.12);color:#eaf4ff;font:400 12px Poppins,sans-serif;cursor:pointer;transition:background .25s,transform .25s}
 .ice-replay:hover{background:rgba(140,181,255,.23);transform:translateY(-2px)}
