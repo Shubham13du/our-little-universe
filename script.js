@@ -742,7 +742,7 @@ function commit(i, instant) {
   dots.forEach((d, k) => d.classList.toggle("active", k === i));
   showInfo(i, instant);
   if (sceneInView) applyEnvironment(i);
-  window.dispatchEvent(new CustomEvent("memorychange", { detail: { index: i, scene: M[i].scene || "sparkles" } }));
+  window.dispatchEvent(new CustomEvent("memorychange", { detail: { index: i, scene: M[i].scene || "sparkles", accent: M[i].accent || CONFIG.base.accent } }));
 }
 
 /* ---- scene particles ---- */
@@ -933,7 +933,15 @@ Garden.init();
 resizeScene();
 addEventListener("resize", () => { resizeFlower(); resizeScene(); });
 pendingIdx = 0;
+window.addEventListener("memorychange", (event) => {
+  const d = event.detail || {};
+  if (window.Companion) Companion.mood(d.scene || "sparkles", d.accent || CONFIG.base.accent);
+});
+window.addEventListener("memorydrag", (event) => {
+  if (window.Companion) Companion.look(event.detail && event.detail.active ? 0.75 : 0);
+});
 commit(0, true);
+if (window.Companion) Companion.init();
 
 let lastNow = performance.now();
 function frame(t) {
@@ -942,6 +950,7 @@ function frame(t) {
   drawFx(t);
   Garden.draw(t, dt, introDone);
   updateGallery(t, dt);
+  if (window.Companion) Companion.update(t, dt, introDone);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
