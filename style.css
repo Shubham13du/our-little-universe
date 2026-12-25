@@ -829,66 +829,6 @@ body::after{
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
 
 
-/* =====================================================
-   SPACE VOYAGE — distant planet, passing star streaks,
-   and layered depth to make the page feel like a journey.
-   ===================================================== */
-#spaceVoyage{
-  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  contain:strict;opacity:.9;
-}
-.space-planet{
-  position:absolute;width:clamp(150px,24vw,330px);aspect-ratio:1;
-  right:-7vw;top:13vh;border-radius:50%;
-  background:
-    radial-gradient(ellipse at 28% 24%,rgba(255,226,255,.85),transparent 5%),
-    radial-gradient(ellipse at 32% 30%,rgba(180,150,255,.8),transparent 18%),
-    radial-gradient(ellipse at 42% 42%,#7755b5 0%,#35235f 38%,#11152f 72%,#070a18 100%);
-  box-shadow:inset -24px -16px 38px rgba(0,0,0,.72),inset 9px 7px 22px rgba(255,220,255,.18),0 0 70px rgba(119,91,220,.2);
-  opacity:.48;filter:saturate(.8);
-  animation:planetFloat 34s ease-in-out infinite alternate;
-}
-.space-planet-ring{
-  position:absolute;width:clamp(210px,34vw,450px);height:clamp(55px,9vw,110px);
-  right:-12vw;top:calc(13vh + clamp(45px,8vw,105px));
-  border:2px solid rgba(193,169,255,.2);border-left-color:rgba(224,204,255,.42);
-  border-bottom-color:rgba(111,160,255,.18);border-radius:50%;
-  transform:rotate(-17deg);filter:blur(.3px);opacity:.55;
-  animation:ringDrift 34s ease-in-out infinite alternate;
-}
-.space-streaks,.space-dust{
-  position:absolute;inset:-30%;background-repeat:repeat;
-  will-change:transform;transform:translateZ(0);
-}
-.space-streaks{
-  opacity:.22;
-  background-image:
-   linear-gradient(105deg,transparent 0 48%,rgba(188,211,255,.55) 49%,transparent 50%),
-   linear-gradient(105deg,transparent 0 48%,rgba(255,220,255,.45) 49%,transparent 50%);
-  background-size:370px 520px,610px 740px;background-position:0 0,140px 220px;
-  animation:starPass 42s linear infinite;
-  mask-image:linear-gradient(to bottom,transparent,black 18%,black 82%,transparent);
-}
-.space-dust{
-  opacity:.28;
-  background-image:radial-gradient(1px 1px at 20% 30%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 70% 65%,#c9d8ff 98%,transparent),radial-gradient(1px 1px at 45% 85%,#f4d9ff 98%,transparent);
-  background-size:190px 210px,270px 290px,330px 350px;
-  animation:dustFloat 70s linear infinite;
-}
-@keyframes planetFloat{from{transform:translate3d(0,0,0) rotate(-4deg)}to{transform:translate3d(-4vw,5vh,0) rotate(5deg)}}
-@keyframes ringDrift{from{transform:translate3d(0,0,0) rotate(-17deg)}to{transform:translate3d(-4vw,5vh,0) rotate(-10deg)}}
-@keyframes starPass{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(-5%,8%,0)}}
-@keyframes dustFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(-3%,4%,0)}}
-@media(max-width:700px){
- .space-planet{right:-25vw;top:11vh;opacity:.34}
- .space-planet-ring{right:-32vw;top:calc(11vh + 48px);opacity:.38}
- .space-streaks{opacity:.12}
-}
-@media(prefers-reduced-motion:reduce){
- .space-planet,.space-planet-ring,.space-streaks,.space-dust{animation:none!important}
-}
-
-
 /* ICE FLOWER — browser-native animated scene */
 .ice-bloom{position:relative;z-index:1;width:min(100% - 32px,1040px);margin:clamp(58px,9vw,110px) auto;padding:clamp(24px,5vw,48px);overflow:hidden;text-align:center;border:1px solid rgba(190,218,255,.18);border-radius:28px;background:linear-gradient(145deg,rgba(12,24,54,.66),rgba(35,24,67,.48));box-shadow:0 24px 90px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(12px)}
 .ice-bloom:before{content:"";position:absolute;inset:-40%;pointer-events:none;background:radial-gradient(ellipse at 18% 30%,rgba(108,181,255,.16),transparent 36%),radial-gradient(ellipse at 82% 65%,rgba(190,147,255,.14),transparent 38%);animation:iceNebula 18s ease-in-out infinite alternate}
@@ -908,27 +848,6 @@ body::after{
 @media(prefers-reduced-motion:reduce){.ice-bloom:before{animation:none}.ice-replay{transition:none}}
 
 
-/* MOVING NORTHERN LIGHTS — layered aurora curtains */
-#spaceVoyage .northern-lights{position:absolute;inset:-12% -25% 20%;pointer-events:none;overflow:hidden;opacity:.62;filter:blur(13px) saturate(1.25);transform:translateZ(0)}
-#spaceVoyage .northern-lights::before,#spaceVoyage .northern-lights::after{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 13% 68% at 18% 28%,rgba(75,255,194,.34),transparent 72%),
-    radial-gradient(ellipse 17% 78% at 38% 18%,rgba(71,221,255,.3),transparent 72%),
-    radial-gradient(ellipse 15% 72% at 61% 25%,rgba(153,112,255,.3),transparent 72%),
-    radial-gradient(ellipse 18% 74% at 82% 18%,rgba(77,255,193,.25),transparent 72%);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 4%,#000 28%,#000 76%,transparent 98%);
-  mask-image:linear-gradient(to bottom,transparent 4%,#000 28%,#000 76%,transparent 98%);
-  animation:auroraSway 23s ease-in-out infinite alternate,auroraBreathe 8s ease-in-out infinite alternate;
-}
-#spaceVoyage .northern-lights::after{opacity:.7;filter:blur(20px);transform:scaleX(1.2) translateY(8%);animation:auroraSwayBack 31s ease-in-out infinite alternate,auroraBreathe 11s ease-in-out infinite alternate-reverse}
-@keyframes auroraSway{0%{transform:translate3d(-5%,2%,0) skewX(-8deg) scaleY(.88)}50%{transform:translate3d(2%,-3%,0) skewX(5deg) scaleY(1.08)}100%{transform:translate3d(7%,2%,0) skewX(-4deg) scaleY(.94)}}
-@keyframes auroraSwayBack{from{transform:translate3d(6%,3%,0) skewX(7deg) scaleY(1.1)}to{transform:translate3d(-6%,-2%,0) skewX(-6deg) scaleY(.9)}}
-@keyframes auroraBreathe{from{opacity:.48}to{opacity:1}}
-@media(max-width:700px){#spaceVoyage .northern-lights{opacity:.48;inset:-8% -48% 38%;filter:blur(17px)}}
-@media(prefers-reduced-motion:reduce){#spaceVoyage .northern-lights::before,#spaceVoyage .northern-lights::after{animation:none!important}}
-
-
 /* Star-portrait companion canvas (data-driven, no external libraries) */
 #companion{
   position:fixed;left:0;top:0;z-index:60;
@@ -938,109 +857,87 @@ body::after{
 
 
 /* =====================================================
-   CINEMATIC NORTHERN LIGHTS LANDING
-   A dedicated opening scene that flows directly into the
-   existing interactive flower garden below.
+   NORTHERN LIGHTS — animated sky above the original garden
+   Only the aurora ribbons move; no mountains or extra scenery.
    ===================================================== */
 .aurora-landing{
   position:relative;
   isolation:isolate;
-  min-height:clamp(390px,58svh,690px);
-  height:58svh;
+  height:clamp(270px,42svh,470px);
+  min-height:270px;
   overflow:hidden;
-  display:grid;
-  place-items:end center;
-  background:linear-gradient(180deg,#020817 0%,#061a2c 48%,#101a32 78%,#080b19 100%);
+  background:linear-gradient(180deg,#020817 0%,#061329 58%,#090d1c 100%);
 }
-.aurora-sky{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:
-  radial-gradient(ellipse at 50% 8%,rgba(53,103,137,.2),transparent 48%),
-  radial-gradient(ellipse at 16% 48%,rgba(17,118,117,.16),transparent 42%),
-  radial-gradient(ellipse at 83% 40%,rgba(92,57,154,.18),transparent 44%);}
-.aurora-sky:before{
-  content:"";position:absolute;inset:-15%;
-  opacity:.8;
-  background-image:
-    radial-gradient(1px 1px at 8% 22%,#fff 98%,transparent),
-    radial-gradient(1.5px 1.5px at 21% 61%,rgba(210,239,255,.9) 98%,transparent),
-    radial-gradient(1px 1px at 38% 17%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 57% 38%,rgba(220,255,247,.9) 98%,transparent),
-    radial-gradient(1.5px 1.5px at 76% 19%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 91% 57%,rgba(215,220,255,.9) 98%,transparent);
-  background-size:230px 190px,310px 260px,270px 230px,360px 300px,290px 250px,330px 270px;
-  animation:auroraStarDrift 90s linear infinite,auroraStarPulse 5s ease-in-out infinite alternate;
-}
-.aurora-moon{
-  position:absolute;z-index:1;top:12%;right:16%;width:clamp(42px,6vw,78px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 35% 32%,#fff 0%,#d9f5f2 38%,#9bbfd2 72%,rgba(155,191,210,.15) 100%);
-  box-shadow:0 0 28px rgba(179,240,237,.35),0 0 85px rgba(111,201,204,.18);
-  opacity:.78;
+.aurora-sky{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 0%,rgba(28,76,105,.18),transparent 68%);
 }
 .aurora-ribbon{
-  position:absolute;z-index:2;left:-22%;top:-18%;width:145%;height:76%;
+  position:absolute;
+  left:-18%;
+  top:-30%;
+  width:136%;
+  height:118%;
+  pointer-events:none;
   transform-origin:50% 0;
-  filter:blur(22px) saturate(1.35);
   mix-blend-mode:screen;
-  opacity:.62;
+  filter:blur(17px) saturate(1.55);
+  opacity:.72;
   will-change:transform,background-position;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 70%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 70%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 23%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 23%,#000 72%,transparent 100%);
+  background-size:220% 100%;
 }
 .ribbon-one{
-  background:linear-gradient(108deg,transparent 8%,rgba(36,211,178,.05) 22%,rgba(59,246,199,.55) 36%,rgba(82,211,226,.4) 48%,rgba(155,119,255,.22) 60%,transparent 78%);
-  clip-path:polygon(0 0,100% 0,100% 55%,88% 48%,72% 65%,57% 44%,43% 68%,27% 47%,12% 62%,0 46%);
-  animation:auroraFlowOne 19s ease-in-out infinite alternate;
+  background-image:
+    repeating-linear-gradient(104deg,transparent 0 5%,rgba(58,255,194,.04) 6%,rgba(72,255,203,.58) 8%,rgba(86,225,255,.32) 10%,transparent 14%),
+    linear-gradient(105deg,transparent 12%,rgba(60,255,190,.28) 38%,rgba(90,190,255,.2) 58%,transparent 82%);
+  clip-path:polygon(0 0,100% 0,100% 52%,91% 57%,82% 49%,72% 62%,62% 51%,51% 65%,40% 50%,29% 63%,18% 49%,8% 59%,0 51%);
+  animation:auroraFlowOne 17s ease-in-out infinite alternate,auroraShimmer 9s ease-in-out infinite alternate;
 }
 .ribbon-two{
-  top:-8%;height:86%;opacity:.46;filter:blur(30px) saturate(1.4);
-  background:linear-gradient(112deg,transparent 12%,rgba(65,180,255,.12) 27%,rgba(86,255,207,.42) 43%,rgba(126,160,255,.38) 58%,rgba(199,118,255,.18) 72%,transparent 88%);
-  clip-path:polygon(0 0,100% 0,100% 46%,83% 60%,68% 43%,51% 67%,36% 45%,20% 62%,0 42%);
-  animation:auroraFlowTwo 25s ease-in-out infinite alternate;
+  top:-22%;
+  height:112%;
+  opacity:.56;
+  filter:blur(24px) saturate(1.45);
+  background-image:
+    repeating-linear-gradient(111deg,transparent 0 7%,rgba(80,205,255,.04) 8%,rgba(82,232,255,.46) 10%,rgba(155,125,255,.3) 12%,transparent 16%),
+    linear-gradient(110deg,transparent 8%,rgba(76,255,202,.24) 40%,rgba(128,143,255,.28) 64%,transparent 90%);
+  clip-path:polygon(0 0,100% 0,100% 45%,88% 57%,77% 46%,65% 61%,53% 47%,41% 63%,29% 46%,17% 59%,7% 45%,0 54%);
+  animation:auroraFlowTwo 23s ease-in-out infinite alternate,auroraShimmer 12s ease-in-out infinite alternate-reverse;
 }
 .ribbon-three{
-  top:5%;height:66%;opacity:.38;filter:blur(38px);
-  background:linear-gradient(105deg,transparent 8%,rgba(72,255,214,.3) 30%,rgba(115,142,255,.32) 52%,rgba(204,129,255,.22) 69%,transparent 88%);
-  clip-path:polygon(0 0,100% 0,100% 62%,80% 44%,63% 67%,47% 45%,30% 68%,14% 47%,0 59%);
-  animation:auroraFlowThree 31s ease-in-out infinite alternate;
+  top:-34%;
+  height:105%;
+  opacity:.42;
+  filter:blur(30px) saturate(1.6);
+  background-image:
+    repeating-linear-gradient(99deg,transparent 0 9%,rgba(95,255,215,.03) 10%,rgba(123,255,211,.38) 12%,rgba(174,139,255,.25) 14%,transparent 18%);
+  clip-path:polygon(0 0,100% 0,100% 61%,86% 49%,74% 64%,61% 48%,48% 65%,35% 48%,22% 63%,10% 48%,0 60%);
+  animation:auroraFlowThree 29s ease-in-out infinite alternate;
 }
-.aurora-horizon{
-  position:absolute;z-index:3;left:-10%;right:-10%;bottom:13%;height:24%;
-  background:radial-gradient(ellipse at 50% 100%,rgba(53,211,184,.22),transparent 68%);
-  filter:blur(24px);
+@keyframes auroraFlowOne{
+  0%{transform:translate3d(-5%,0,0) rotate(-5deg) scaleX(1);background-position:0 0}
+  100%{transform:translate3d(5%,7%,0) rotate(4deg) scaleX(1.12);background-position:100% 0}
 }
-.aurora-caption{
-  position:relative;z-index:5;width:min(760px,92%);padding:0 14px clamp(28px,5vh,54px);
-  text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.72);
+@keyframes auroraFlowTwo{
+  0%{transform:translate3d(5%,-2%,0) rotate(4deg) scaleX(1.08);background-position:100% 0}
+  100%{transform:translate3d(-5%,8%,0) rotate(-4deg) scaleX(.96);background-position:0 0}
 }
-.aurora-eyebrow{font-size:10px;letter-spacing:.34em;color:rgba(206,255,245,.82);}
-.aurora-caption p{margin:9px auto 0;max-width:560px;font:400 clamp(15px,2.4vw,22px)/1.5 "Playfair Display",serif;color:rgba(244,251,255,.94);}
-.aurora-scroll{display:inline-block;margin-top:15px;color:rgba(210,255,244,.8);font-size:22px;animation:auroraScroll 1.8s ease-in-out infinite;}
-@keyframes auroraFlowOne{0%{transform:translate3d(-3%,0,0) rotate(-5deg) scaleX(1.02);background-position:0 0}100%{transform:translate3d(5%,7%,0) rotate(4deg) scaleX(1.12);background-position:100% 0}}
-@keyframes auroraFlowTwo{0%{transform:translate3d(4%,-2%,0) rotate(4deg) scaleX(1.08)}100%{transform:translate3d(-5%,8%,0) rotate(-4deg) scaleX(.98)}}
-@keyframes auroraFlowThree{0%{transform:translate3d(-2%,3%,0) rotate(2deg) scaleX(1)}100%{transform:translate3d(6%,-3%,0) rotate(-3deg) scaleX(1.1)}}
-@keyframes auroraStarDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2%,3%,0)}}
-@keyframes auroraStarPulse{from{opacity:.45}to{opacity:.9}}
-@keyframes auroraScroll{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
+@keyframes auroraFlowThree{
+  0%{transform:translate3d(-3%,3%,0) rotate(2deg) scaleX(1.02)}
+  100%{transform:translate3d(6%,-3%,0) rotate(-3deg) scaleX(1.13)}
+}
+@keyframes auroraShimmer{from{opacity:.48}to{opacity:1}}
 @media(max-width:700px){
- .aurora-landing{height:54svh;min-height:370px;}
- .aurora-ribbon{filter:blur(28px) saturate(1.25);height:68%;}
- .ribbon-two{filter:blur(34px) saturate(1.3);}
- .aurora-moon{right:13%;top:13%;}
- .aurora-caption{padding-bottom:24px;}
- .aurora-eyebrow{font-size:9px;letter-spacing:.25em;}
+  .aurora-landing{height:36svh;min-height:250px}
+  .aurora-ribbon{filter:blur(20px) saturate(1.4)}
+  .ribbon-two{filter:blur(26px) saturate(1.4)}
+  .ribbon-three{filter:blur(30px) saturate(1.5)}
 }
 @media(prefers-reduced-motion:reduce){
- .aurora-sky:before,.aurora-ribbon,.aurora-scroll{animation:none!important;}
+  .aurora-ribbon{animation:none!important}
 }
-
-
-
-/* Aurora only: open sky above the original flower garden (no landscape silhouettes). */
-.aurora-landing{position:relative;isolation:isolate;height:clamp(280px,43svh,500px);min-height:280px;overflow:hidden;background:linear-gradient(180deg,#020817 0%,#07152a 72%,#090b19 100%)}
-.aurora-sky{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,rgba(68,118,156,.16),transparent 55%),radial-gradient(ellipse at 20% 60%,rgba(29,150,133,.12),transparent 48%),radial-gradient(ellipse at 82% 45%,rgba(104,70,171,.14),transparent 50%)}
-.aurora-horizon{position:absolute;z-index:3;left:-10%;right:-10%;bottom:0;height:25%;background:radial-gradient(ellipse at 50% 100%,rgba(53,211,184,.17),transparent 70%);filter:blur(24px)}
-.aurora-caption{position:absolute;z-index:5;left:0;right:0;bottom:14px;padding:0 14px;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.72)}
-.aurora-landing:after{content:"";position:absolute;z-index:6;left:0;right:0;bottom:0;height:8%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,9,22,.38))}
-#asciiPanel{isolation:isolate}
-#ascii{position:absolute;inset:0;z-index:111;width:100%;height:100%;display:block;pointer-events:none}
-.ascii-panel-head,.ascii-caption{z-index:112}
-@media(max-width:700px){.aurora-landing{height:36svh;min-height:270px}.aurora-caption{bottom:10px}.aurora-eyebrow{font-size:9px}}
