@@ -75,9 +75,12 @@
 
   /* ---------- moods (poora garden isi se rang badalta hai) ---------- */
   const MOODS = [
-    { name: "Golden Hour", fog: [255, 216, 170], sun: [255, 212, 138], ray: [255, 226, 170], hFar: [132, 104, 136], hMid: [84, 100, 86], hNear: [34, 62, 44], tree: [246, 196, 208], grassD: [26, 54, 36], grassL: [172, 206, 120], sx: 0.7, sy: 0.47, sr: 0.07, haze: 0.28, rayA: 1 },
-    { name: "Moonlit", fog: [150, 170, 245], sun: [208, 220, 255], ray: [190, 205, 255], hFar: [54, 62, 114], hMid: [30, 50, 88], hNear: [14, 32, 52], tree: [172, 182, 242], grassD: [10, 30, 44], grassL: [120, 172, 194], sx: 0.76, sy: 0.22, sr: 0.035, haze: 0.22, rayA: 0.8 },
-    { name: "Blossom Dawn", fog: [255, 196, 214], sun: [255, 202, 220], ray: [255, 218, 234], hFar: [160, 110, 150], hMid: [98, 90, 114], hNear: [48, 54, 70], tree: [255, 210, 228], grassD: [38, 46, 54], grassL: [198, 208, 162], sx: 0.3, sy: 0.5, sr: 0.065, haze: 0.32, rayA: 1.1 }
+    { name: "Golden Hour", fog: [255, 216, 170], sun: [255, 212, 138], ray: [255, 226, 170], hFar: [132, 104, 136], hMid: [84, 100, 86], hNear: [34, 62, 44], tree: [246, 196, 208], grassD: [26, 54, 36], grassL: [172, 206, 120], sx: 0.7, sy: 0.47, sr: 0.07, haze: 0.28, rayA: 1,
+      au0: [120, 255, 200], au1: [255, 170, 190], au2: [190, 140, 255], auA: 0.62 },
+    { name: "Moonlit", fog: [150, 170, 245], sun: [208, 220, 255], ray: [190, 205, 255], hFar: [54, 62, 114], hMid: [30, 50, 88], hNear: [14, 32, 52], tree: [172, 182, 242], grassD: [10, 30, 44], grassL: [120, 172, 194], sx: 0.76, sy: 0.22, sr: 0.035, haze: 0.22, rayA: 0.8,
+      au0: [70, 255, 160], au1: [60, 215, 255], au2: [170, 110, 255], auA: 1.0 },
+    { name: "Blossom Dawn", fog: [255, 196, 214], sun: [255, 202, 220], ray: [255, 218, 234], hFar: [160, 110, 150], hMid: [98, 90, 114], hNear: [48, 54, 70], tree: [255, 210, 228], grassD: [38, 46, 54], grassL: [198, 208, 162], sx: 0.3, sy: 0.5, sr: 0.065, haze: 0.32, rayA: 1.1,
+      au0: [150, 255, 225], au1: [255, 140, 210], au2: [200, 150, 255], auA: 0.82 }
   ];
   const mood = {};
   Object.keys(MOODS[0]).forEach((k) => { const v = MOODS[0][k]; mood[k] = Array.isArray(v) ? v.slice() : v; });
@@ -677,6 +680,7 @@
     branches = [makeBranch(-1), makeBranch(1)];
     if (mobile) branches.pop();
     parts = []; motes = []; fall = [];
+    setupAurora();
   }
 
   /* =====================================================
@@ -935,6 +939,68 @@
   }
 
   /* =====================================================
+     NORTHERN LIGHTS (low-res canvas pe bante hain, phir smooth upscale = naram glow)
+     ===================================================== */
+  let au = null, actx = null, auW = 0, auH = 0;
+  const AU_DIV = mobile ? 4 : 3, AU_FRAC = 0.62;
+  function setupAurora() {
+    au = document.createElement("canvas");
+    au.width = Math.max(8, Math.ceil(W / AU_DIV)); au.height = Math.max(8, Math.ceil((H * AU_FRAC) / AU_DIV));
+    actx = au.getContext("2d"); auW = au.width; auH = au.height;
+  }
+
+  function drawAurora(m, t) {
+    if (!actx || m.auA < 0.03) return;
+    const w = auW, h = auH, ts = t * 0.001, nR = lowQ || mobile ? 2 : 3, step = 5, n = Math.ceil(w / step) + 1;
+    actx.setTransform(1, 0, 0, 1, 0, 0);
+    actx.globalCompositeOperation = "source-over";
+    actx.clearRect(0, 0, w, h);
+    actx.globalCompositeOperation = "lighter";
+    for (let r = 0; r < nR; r++) {
+      const baseY = h * (0.5 + r * 0.14), amp = h * (0.15 - r * 0.02), sp = 0.22 + r * 0.07, ph = r * 2.3;
+      const ys = [], tk = [];
+      for (let i = 0; i < n; i++) {
+        const x = i * step * (AU_DIV / 3);
+        ys.push(baseY + amp * (Math.sin(x * 0.012 + ts * sp + ph) * 0.62 + Math.sin(x * 0.027 - ts * sp * 1.35 + ph * 1.7) * 0.3 + Math.sin(x * 0.005 + ts * sp * 0.5 + r) * 0.55));
+        tk.push(h * (0.34 + 0.06 * r) * (0.72 + 0.28 * Math.sin(x * 0.02 + ts * 0.55 + r * 1.9)));
+      }
+      const LAY = 7;
+      for (let k = 0; k < LAY; k++) {                           // neeche se upar: c0 -> c1 -> c2, dheere fade
+        const a0 = k / LAY, a1 = (k + 1) / LAY, f = (k + 0.5) / LAY;
+        const col = f < 0.5 ? mix3(m.au0, m.au1, f * 2) : mix3(m.au1, m.au2, (f - 0.5) * 2);
+        const al = m.auA * (0.5 * Math.pow(1 - f, 1.5) + 0.03) * (r === 0 ? 1 : 0.8);
+        actx.fillStyle = "rgba(" + (col[0] | 0) + "," + (col[1] | 0) + "," + (col[2] | 0) + "," + al.toFixed(3) + ")";
+        actx.beginPath();
+        for (let i = 0; i < n; i++) { const x = i * step, y = ys[i] - tk[i] * a1; if (i === 0) actx.moveTo(x, y); else actx.lineTo(x, y); }
+        for (let i = n - 1; i >= 0; i--) actx.lineTo(i * step, ys[i] - tk[i] * a0);
+        actx.closePath(); actx.fill();
+      }
+      // khadi kirnein (curtain streaks)
+      actx.lineWidth = 1.6;
+      for (let i = 1; i < n - 1; i += 2) {
+        const x = i * step, sh = 0.5 + 0.5 * Math.sin(x * 0.09 + ts * 1.7 + r * 3 + Math.sin(ts * 0.5 + i) * 0.7);
+        const ray = tk[i] * (0.65 + 0.7 * sh), al = m.auA * (0.03 + 0.1 * sh * sh);
+        const grd = actx.createLinearGradient(0, ys[i], 0, ys[i] - ray);
+        grd.addColorStop(0, "rgba(" + (m.au0[0] | 0) + "," + (m.au0[1] | 0) + "," + (m.au0[2] | 0) + "," + al.toFixed(3) + ")");
+        grd.addColorStop(1, "rgba(" + (m.au2[0] | 0) + "," + (m.au2[1] | 0) + "," + (m.au2[2] | 0) + ",0)");
+        actx.strokeStyle = grd;
+        actx.beginPath(); actx.moveTo(x, ys[i]); actx.lineTo(x + Math.sin(ts * 0.8 + i * 0.3) * 3, ys[i] - ray); actx.stroke();
+      }
+    }
+    // main canvas par: smooth upscale (glow) + halka bloom pass
+    base();
+    g.imageSmoothingEnabled = true;
+    g.globalCompositeOperation = "lighter";
+    const fadeIn = clamp01((t - bloomT0 + 900) / 2600);        // garden ke saath dheere jaagti hain
+    g.globalAlpha = 0.85 * fadeIn;
+    g.drawImage(au, 0, 0, W, H * AU_FRAC);
+    g.globalAlpha = 0.32 * fadeIn;
+    g.drawImage(au, -W * 0.03, -H * 0.04, W * 1.06, H * AU_FRAC * 1.1);
+    base();
+  }
+  const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+  /* =====================================================
      ENVIRONMENT
      ===================================================== */
   function drawSky(m) {
@@ -1162,6 +1228,7 @@
     base();
     g.clearRect(0, 0, W, H);
     drawSky(m);
+    drawAurora(m, t);
     drawCanopy(m, t);
     drawHill(0, m);
     layerFlowers(0, t, dt);
