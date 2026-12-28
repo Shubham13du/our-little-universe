@@ -11,7 +11,7 @@
   const DATA = window.COMPANION_DATA;
   if (!DATA) {
     console.warn("[Companion] media/companion-data.js nahi mila, companion skip ho raha hai.");
-    window.Companion = { init: noop, update: noop, mood: noop, look: noop };
+    window.Companion = { init: noop, update: noop, mood: noop, look: noop, celebrate: noop };
     return;
   }
 
@@ -26,12 +26,13 @@
   const mobile = matchMedia("(max-width: 700px)").matches;
 
   /* ---------- size ---------- */
-  const FH = mobile ? 150 : 210;                 // figure ki height (px)
+  const FH = mobile ? 175 : 250;                 // figure ki height (px)
   const FW = Math.round(FH * DATA.aspect);       // width
   const CW = Math.round(FW * 2.0);               // canvas (aura + particles ke liye extra jagah)
   const CH = Math.round(FH * 1.36);
   const AY = CH - Math.round(FH * 0.07);         // figure ke "pair" (anchor) ki y
-  const PXS = FH / 210;                          // star size scale
+  const PXS = FH / 210;
+  const NECK = DATA.neck || 0.55, FEET = DATA.full ? -8 : 4;                          // star size scale
   const GD = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
 
   /* ---------- star data -> typed arrays ---------- */
@@ -49,9 +50,9 @@
     const u = DATA.x[i] / 1023 - 0.5, v = DATA.y[i] / 1023;
     UU[i] = u; VV[i] = v;
     PX[i] = u * FW; PY[i] = (v - 1) * FH;
-    SWT[i] = sstep(0.2, 0.95, v) * (0.35 + 0.65 * Math.min(1, Math.abs(u) * 2.4));
-    HMK[i] = 1 - sstep(0.36, 0.56, v);
-    BDS[i] = Math.max(sstep(0.8, 1.0, v), sstep(0.33, 0.47, u), sstep(0.36, 0.5, -u) * sstep(0.45, 0.7, v), 1 - sstep(0.0, 0.07, v));
+    SWT[i] = DATA.w ? DATA.w[i] / 255 : sstep(0.2, 0.95, v) * (0.35 + 0.65 * Math.min(1, Math.abs(u) * 2.4));
+    HMK[i] = DATA.h ? DATA.h[i] / 255 : 1 - sstep(0.36, 0.56, v);
+    BDS[i] = DATA.full ? 0 : Math.max(sstep(0.8, 1.0, v), sstep(0.33, 0.47, u), sstep(0.36, 0.5, -u) * sstep(0.45, 0.7, v), 1 - sstep(0.0, 0.07, v));
     PH[i] = Math.random() * TAU;
     const tg = TG[i];
     if (tg === 1) eyes.push(i);
@@ -84,7 +85,7 @@
   let cv, ctx, sceneEl, sections = [];
   let ready = false, shown = false, showT = 0, last = 0, frameNo = 0, dtAvg = 0.016, lowQ = false;
   let vw = innerWidth, vh = innerHeight;
-  const S = { blush: 0.15, bob: 1.2, bobSpd: 1, sway: 1, swSpd: 1, tilt: 0, up: 0, droop: 0, shake: 0, dim: 1, eye: 1, twirl: 0, rate: 0.8,
+  const S = { walk: 0, blush: 0.15, bob: 1.2, bobSpd: 1, sway: 1, swSpd: 1, tilt: 0, up: 0, droop: 0, shake: 0, dim: 1, eye: 1, twirl: 0, rate: 0.8,
     aura: [255, 120, 160], sx: 1, sy: 1, svx: 0, svy: 0, look: 0, lookT: 0, lean: 0, windUp: 0, appear: 0 };
   let target = MOODS.idle, auraT = [255, 120, 160], pKind = "sparkles";
   const pos = { x: 0, y: 0 };
@@ -141,7 +142,7 @@
     const tw = t * 0.0013 * S.swSpd, breathe = Math.sin(t * 0.0018 * S.bobSpd) * 0.6 + 0.6;
     const swayAmp = FW * 0.034 * S.sway + Math.abs(S.lean) * FW * 0.06;
     const lookF = S.look, headTilt = S.tilt + Math.sin(t * 0.0009) * 0.02 + S.twirl * Math.sin(t * 0.0021);
-    const windUp = S.windUp, droop = S.droop, up = S.up;
+    const windUp = S.windUp, droop = S.droop, up = S.up, walk = S.walk, walkPh = stalkStep * 0.12;
     const shake = S.shake, pxs = PXS * clamp(ap, 0, 1.15);
     const blinkOpen = blinkT >= 0 ? Math.abs(Math.cos(clamp(blinkT / 0.16, 0, 1) * Math.PI)) : 1;
 
@@ -166,8 +167,8 @@
       const arr = buckets[b];
       for (let k = 0; k < arr.length; k++) {
         const i = arr[k], v = VV[i], u = UU[i], hm = HMK[i], z = ZZ[i] / 255;
-        let x = PX[i] + Math.sin(tw + v * 6.2 + u * 4.1) * A_SW * SWT[i] + hm * (lookF * z * ZK + headTilt * (0.55 - v) * HT);
-        let y = PY[i] - SWT[i] * windUp * FH * 0.022 + hm * (droop * FH * 0.018 * (0.3 + z) - up * z * FH * 0.012)
+        let x = PX[i] + Math.sin(tw + v * 6.2 + u * 4.1) * A_SW * SWT[i] + hm * (lookF * z * ZK + headTilt * (NECK - v) * HT);
+        let y = PY[i] - (walk > 0.02 && v > 0.93 ? walk * Math.max(0, Math.sin(walkPh + (u < 0 ? 0 : Math.PI))) * FH * 0.03 : 0) - SWT[i] * windUp * FH * 0.022 + hm * (droop * FH * 0.018 * (0.3 + z) - up * z * FH * 0.012)
           + (1 - v) * breathe * FH * 0.004 + BDS[i] * Math.sin(t * 0.002 + PH[i]) * 2.4 * pxs;
         if (shake) x += Math.sin(t * 0.055 + PH[i] * 3) * 0.7 * shake;
         const s = (0.6 + 1.45 * (LM[i] / 255)) * pxs * (1 - 0.85 * BDS[i]) * (0.82 + 0.18 * Math.sin(t * 0.0028 + PH[i]));
@@ -183,7 +184,7 @@
         ctx.fillStyle = rgb(mix(barColor(b), tint, amt), S.dim);
         for (let k = 0; k < list.length; k++) {
           const i = list[k], v = VV[i], u = UU[i], hm = HMK[i], z = ZZ[i] / 255;
-          const x = PX[i] + Math.sin(tw + v * 6.2 + u * 4.1) * A_SW * SWT[i] + hm * (lookF * z * ZK + headTilt * (0.55 - v) * HT) + (shake ? Math.sin(t * 0.055 + PH[i] * 3) * 0.7 * shake : 0);
+          const x = PX[i] + Math.sin(tw + v * 6.2 + u * 4.1) * A_SW * SWT[i] + hm * (lookF * z * ZK + headTilt * (NECK - v) * HT) + (shake ? Math.sin(t * 0.055 + PH[i] * 3) * 0.7 * shake : 0);
           const y = PY[i] + hm * (droop * FH * 0.018 * (0.3 + z) - up * z * FH * 0.012) + (1 - v) * breathe * FH * 0.004;
           let s = (0.7 + 1.4 * (LM[i] / 255)) * pxs * sizeMul * (1 - 0.85 * BDS[i]);
           if (flicker) s *= 0.55 + 0.45 * Math.sin(t * 0.004 + PH[i] * 2);
@@ -301,12 +302,12 @@
      ===================================================== */
   function homeFor(idx) {
     const m = 14, hw = FW / 2, lift = mobile && idx === 0 ? 62 : 0;
-    if (idx === 1) return { x: vw - m - hw, y: vh + 4 };
+    if (idx !== 2 && idx % 2 === 1) return { x: vw - m - hw, y: vh + FEET };
     if (idx === 2 && sceneEl) {
       const r = sceneEl.getBoundingClientRect();
-      if (r.bottom > -30 && r.top < vh + 30) return { x: Math.max(m + hw, r.left + 10 + hw), y: Math.min(r.bottom - 8, vh + 4) };
+      if (r.bottom > -30 && r.top < vh + 30) return { x: Math.max(m + hw, r.left + 10 + hw), y: Math.min(r.bottom - 8, vh + FEET) };
     }
-    return { x: m + hw, y: vh + 4 - lift };
+    return { x: m + hw, y: vh + FEET - lift };
   }
 
   function sectionIndex() {
@@ -370,6 +371,7 @@
       pos.x += (home.x - pos.x) * k; pos.y += (home.y - pos.y) * k;
     }
 
+    S.walk += ((mode === "stalk" ? 1 : 0) - S.walk) * clamp(dt * 8, 0, 1);
     crouch += (crouchT - crouch) * clamp(dt * 8, 0, 1);
     if (crouch > 0.02) { syT *= 1 - 0.07 * crouch; sxT *= 1 + 0.04 * crouch; }
     const sk = clamp(dt * 16, 0, 1);
@@ -426,7 +428,7 @@
     pKind = target.p;
 
     // look
-    const base = curIdx === 1 ? -0.55 : 0.55;
+    const base = curIdx !== 2 && curIdx % 2 === 1 ? -0.55 : 0.55;
     S.lookT = curIdx === 2 ? clamp(0.5 + extLook * 0.9, -1, 1) : base;
     S.look += (S.lookT - S.look) * clamp(dt * 5, 0, 1);
 
@@ -456,11 +458,17 @@
     target = MOODS[scene] || MOODS.idle;
     if (accent) auraT = accent.slice();
   }
+  function celebrate() {
+    for (let i = 0; i < 4; i++) setTimeout(poke, i * 260);
+    hopV = 380;
+    mood("hearts", [255, 150, 200]);
+    setTimeout(() => { if (target === MOODS.hearts && curIdx !== 2) mood("idle", auraT); }, 9000);
+  }
   function look(v) { extLook = clamp(v || 0, -1, 1); }
 
   function init() {
     sceneEl = document.querySelector("#scene");
-    sections = Array.prototype.slice.call(document.querySelectorAll(".hero, .messages, .gallery, footer"));
+    sections = Array.prototype.slice.call(document.querySelectorAll("#main > section, #main > footer"));
     cv = document.createElement("canvas");
     cv.id = "companion";
     cv.width = Math.round(CW * GD); cv.height = Math.round(CH * GD);
@@ -476,5 +484,5 @@
     ready = true;
   }
 
-  window.Companion = { init: init, update: update, mood: mood, look: look, _S: S };
+  window.Companion = { init: init, update: update, mood: mood, look: look, celebrate: celebrate, _S: S };
 })();
