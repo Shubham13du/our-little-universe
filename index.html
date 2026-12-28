@@ -11,7 +11,7 @@
 </head>
 <body class="locked">
 
-  <!-- Persistent ASCII artwork + galaxy effects -->
+  <!-- Galaxy + photo trail + pond ripple (peeche fixed canvas) -->
   <canvas id="fx"></canvas>
 
   <!-- 1. Tap to open -->
@@ -24,33 +24,25 @@
 
   <!-- 2. ASCII intro -->
   <div id="intro">
+    <canvas id="ascii"></canvas>
     <video id="introVideo" playsinline preload="auto"></video>
     <button id="skip">Skip ›</button>
   </div>
 
-  <button id="asciiTab" aria-expanded="false" aria-controls="asciiPanel">✦ ASCII Universe</button>
-  <div id="asciiPanel" aria-hidden="true">
-    <canvas id="ascii" aria-hidden="true"></canvas>
-    <div class="ascii-panel-head">
-      <div><span class="ascii-kicker">A LITTLE UNIVERSE</span><h2>Our ASCII Memories ✦</h2></div>
-      <button id="closeAscii" aria-label="Close ASCII view">×</button>
-    </div>
-    <p class="ascii-caption">A tiny world, made of light and little moments.</p>
-  </div>
-
-
-  <!-- Star-portrait companion is drawn by companion.js -->
-
   <button id="mute" aria-label="Sound on/off">🔊</button>
 
   <main id="main">
-    <!-- 3. The existing interactive flower garden -->
-
-    <section class="hero">
-      <h1 id="title"></h1>
-      <p id="subtitle"></p>
-      <canvas id="flowerCanvas"></canvas>
-      <div id="tabs"></div>
+    <!-- 3. Magical flower garden (poora scene garden.js ke canvas mein banta hai) -->
+    <section class="hero" id="hero">
+      <canvas id="flowerCanvas" aria-label="Magical flower garden"></canvas>
+      <div class="hero-copy">
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="hero-ui">
+        <p id="gardenHint">Phoolon ko chhuo, petals udd jayenge ✨</p>
+        <div id="tabs"></div>
+      </div>
     </section>
 
     <!-- 4. Messages -->
@@ -59,23 +51,7 @@
       <div id="msgList"></div>
     </section>
 
-
-    <!-- Ice Flower: browser-native adaptation of the MIT ice-flower concept -->
-    <section class="ice-bloom" id="iceBloom">
-      <div class="ice-bloom-copy">
-        <span class="ice-kicker">A LITTLE MIRACLE IN THE FROST</span>
-        <h2>The Ice Flower ❄️</h2>
-        <p>A tiny crystal, a frozen lake, and a flower made of light.</p>
-      </div>
-      <div class="ice-stage">
-        <canvas id="iceFlowerCanvas" aria-label="An animated crystal blooming into an ice flower on a frozen lake"></canvas>
-        <div class="ice-stage-caption">Some beautiful things bloom even in the coldest places.</div>
-      </div>
-      <button class="ice-replay" id="replayIceFlower" type="button">↻ Watch the bloom again</button>
-      <p class="ice-credit">Inspired by <a href="https://github.com/koinoxlovesentropy/ice-flower" target="_blank" rel="noopener noreferrer">ice-flower</a> · MIT License · browser adaptation</p>
-    </section>
-
-    <!-- 6. 3D Ring Memory Carousel -->
+    <!-- 5. 3D Ring Memory Carousel -->
     <section class="gallery" id="gallery">
       <h2>Hamari yaadon ki galaxy ✨</h2>
       <p class="hint">Ring ko ghumao: drag, swipe ya ← → keys</p>
@@ -113,10 +89,11 @@
     <footer>Made with ❤️ just for you</footer>
   </main>
 
+  <!-- garden.js, companion data + companion.js pehle; script.js sabse baad mein (wo inhe use karta hai) -->
   <script src="garden.js"></script>
   <script src="media/companion-data.js"></script>
   <script src="companion.js"></script>
+  <script src="finale.js"></script>
   <script src="script.js"></script>
-  <script src="ice-flower.js"></script>
 </body>
 </html>
