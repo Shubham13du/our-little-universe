@@ -116,7 +116,7 @@ function stop(){
   raf=0;
 }
 function resume(){
-  if(!visible||!pageVisible||reduced){if(reduced)draw(14500);return;}
+  if(!visible||!pageVisible||reduced){if(reduced)draw(5000);return;}
   if(running)return;
   running=true;lastFrame=0;
   raf=requestAnimationFrame(frame);
@@ -124,15 +124,15 @@ function resume(){
 function play(){
   clock=0;
   stop();
-  if(reduced){draw(14500);return;}
+  if(reduced){draw(5000);return;}
   resume();
 }
 if(replay)replay.addEventListener("click",play);
 if(window.ResizeObserver){
-  resizeObserver=new ResizeObserver(function(){resize();if(reduced)draw(14500);});
+  resizeObserver=new ResizeObserver(function(){resize();if(reduced)draw(5000);});
   resizeObserver.observe(stage);
 }else{
-  window.addEventListener("resize",function(){resize();if(reduced)draw(14500);},{passive:true});
+  window.addEventListener("resize",function(){resize();if(reduced)draw(5000);},{passive:true});
 }
 if(window.IntersectionObserver){
   intersectionObserver=new IntersectionObserver(function(entries){
@@ -146,5 +146,5 @@ document.addEventListener("visibilitychange",function(){
   if(pageVisible)resume();else stop();
 });
 resize();
-if(reduced)draw(14500);else resume();
+if(reduced)draw(5000);else resume();
 })();
