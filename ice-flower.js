@@ -5,7 +5,7 @@
 var canvas=document.getElementById("iceFlowerCanvas");if(!canvas)return;
 var ctx=canvas.getContext("2d",{alpha:false}),stage=canvas.parentElement,replay=document.getElementById("replayIceFlower");
 if(!ctx||!stage)return;
-var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,w=0,h=0,dpr=1,start=performance.now(),raf=0,visible=true,resizeObserver=null,intersectionObserver=null;
+var w=0,h=0,dpr=1,raf=0,visible=true,resizeObserver=null,intersectionObserver=null;
 var TAU=Math.PI*2,snow=Array.from({length:64},function(){return{x:Math.random(),y:Math.random(),r:.5+Math.random()*1.7,v:.12+Math.random()*.34,p:Math.random()*TAU};});
 function clamp(v){return Math.max(0,Math.min(1,v));}
 function ease(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t);}
@@ -116,7 +116,7 @@ function stop(){
   raf=0;
 }
 function resume(){
-  if(!visible||!pageVisible||reduced){if(reduced)draw(5000);return;}
+  if(!visible||!pageVisible)return;
   if(running)return;
   running=true;lastFrame=0;
   raf=requestAnimationFrame(frame);
@@ -124,15 +124,15 @@ function resume(){
 function play(){
   clock=0;
   stop();
-  if(reduced){draw(5000);return;}
-  resume();
+  visible=true;
+  if(pageVisible)resume();
 }
 if(replay)replay.addEventListener("click",play);
 if(window.ResizeObserver){
-  resizeObserver=new ResizeObserver(function(){resize();if(reduced)draw(5000);});
+  resizeObserver=new ResizeObserver(function(){resize();});
   resizeObserver.observe(stage);
 }else{
-  window.addEventListener("resize",function(){resize();if(reduced)draw(5000);},{passive:true});
+  window.addEventListener("resize",function(){resize();},{passive:true});
 }
 if(window.IntersectionObserver){
   intersectionObserver=new IntersectionObserver(function(entries){
@@ -146,5 +146,5 @@ document.addEventListener("visibilitychange",function(){
   if(pageVisible)resume();else stop();
 });
 resize();
-if(reduced)draw(5000);else resume();
+resume();
 })();
