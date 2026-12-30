@@ -24,10 +24,11 @@
 
   <!-- 2. ASCII intro -->
   <div id="intro">
-    <canvas id="ascii"></canvas>
     <video id="introVideo" playsinline preload="auto"></video>
     <button id="skip">Skip ›</button>
   </div>
+  <!-- Kept outside the hidden intro wrapper so the on-demand ASCII panel can display it. -->
+  <canvas id="ascii" aria-label="Animated ASCII universe"></canvas>
 
   <button id="mute" aria-label="Sound on/off">🔊</button>
 
