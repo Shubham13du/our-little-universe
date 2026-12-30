@@ -45,6 +45,7 @@ const CONFIG = {
     { img: "media/img6.jpg", song: "media/song3.mp3", title: "Aane Wala Kal", date: "1 January 2027",
       desc: "Ye toh bas shuruaat hai. Hamari kahani ke abhi bahut se pyaare panne baaki hain.",
       accent: [255, 210, 90], bg1: "#2a2306", bg2: "#070602", scene: "embers" }
+  ]
 };
 
 /* =====================================================
