@@ -172,29 +172,45 @@ function fadeIn() {
 }
 
 function playSong(src) {
-  if (!src || src === curSong) return;
-  curSong = src;
+  if (!src) return;
+
+  const target = new URL(src, document.baseURI).href;
+  if (bgm.src === target && !bgm.paused) return;
+
   clearInterval(fadeTimer);
 
-  if (bgm.paused) {
-    bgm.src = src;
+  const startTarget = () => {
+    bgm.pause();
+    bgm.src = target;
+    bgm.load();
     bgm.volume = 0;
-    bgm.play().catch(() => {});
-    fadeIn();
-    return;
-  }
 
-  fadeTimer = setInterval(() => {
-    if (bgm.volume > 0.05) {
-      bgm.volume = Math.max(0, bgm.volume - 0.06);
-      return;
+    const request = bgm.play();
+    if (request && typeof request.then === "function") {
+      request.then(() => {
+        curSong = src;
+        fadeIn();
+      }).catch((err) => {
+        curSong = "";
+        console.error("Music playback failed:", target, err);
+      });
+    } else {
+      curSong = src;
+      fadeIn();
     }
-    clearInterval(fadeTimer);
-    bgm.src = src;
-    bgm.volume = 0;
-    bgm.play().catch(() => {});
-    fadeIn();
-  }, 50);
+  };
+
+  if (!bgm.paused && bgm.volume > 0.05) {
+    fadeTimer = setInterval(() => {
+      bgm.volume = Math.max(0, bgm.volume - 0.08);
+      if (bgm.volume <= 0.05) {
+        clearInterval(fadeTimer);
+        startTarget();
+      }
+    }, 50);
+  } else {
+    startTarget();
+  }
 }
 
 $("#mute").addEventListener("click", () => {
