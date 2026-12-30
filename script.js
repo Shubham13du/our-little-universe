@@ -149,8 +149,7 @@ let introDone = false;
 
 $("#gate").addEventListener("click", startIntro, { once: true });
 
-/* Open straight into the garden. The ASCII video is no longer an automatic intro;
-   the separate ASCII Universe tab remains available on demand. */
+/* Open straight into the garden; no separate intro screen is used. */
 function startIntro() {
   $("#gate").classList.add("hide");
   setTimeout(() => ($("#gate").style.display = "none"), 900);
