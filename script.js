@@ -7,7 +7,7 @@ const CONFIG = {
   introVideo: "media/intro.mp4",
 
   // Gallery se bahar (hero/messages) ka default theme aur music
-  base: { accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", song: "media/Tu phela phela pyaar hai mera.mp3" },
+  base: { accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", song: "" },
 
   // Ring apne aap next photo par jaye? (user chhune par ruk jata hai)
   autoplay: true,
@@ -814,7 +814,15 @@ function applyEnvironment(i) {
 function revertEnvironment() {
   const b = CONFIG.base;
   setGlobalTheme(b.accent, b.bg1, b.bg2);
-  playSong(b.song);
+  if (b.song) {
+    playSong(b.song);
+  } else {
+    clearInterval(fadeTimer);
+    bgm.pause();
+    bgm.currentTime = 0;
+    bgm.volume = 0;
+    curSong = "";
+  }
 }
 
 function commit(i, instant) {
