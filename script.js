@@ -42,7 +42,7 @@ const CONFIG = {
     { img: "media/img5.jpg", song: "media/Until I Found You.mp3", title: "Our Puja Meetup 🪔",
       date: "", desc: "Among all the lights and celebrations, getting to see you was the most beautiful part of it all. 🪔❤️✨",
       accent: [90, 220, 170], bg1: "#06261d", bg2: "#02070a", scene: "fireflies" },
-    { img: "media/img6.jpg", song: "media/reflections.mp3", title: "The Closeness",
+    { img: "media/img6.jpg", song: "media/Reflections.mp3", title: "The Closeness",
       date: "", desc: "At that time, you were so close to me, yet I was scared of you going far away… because I could see my reflection in your eyes. 👀🫂🫠💋",
       accent: [255, 210, 90], bg1: "#2a2306", bg2: "#070602", scene: "embers" }
   ]
