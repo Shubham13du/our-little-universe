@@ -7,7 +7,7 @@ const CONFIG = {
   introVideo: "media/intro.mp4",
 
   // Gallery se bahar (hero/messages) ka default theme aur music
-  base: { accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", song: "media/song1.mp3" },
+  base: { accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", song: "media/Tu phela phela pyaar hai mera.mp3" },
 
   // Ring apne aap next photo par jaye? (user chhune par ruk jata hai)
   autoplay: true,
@@ -22,32 +22,29 @@ const CONFIG = {
 
   /*
     Har memory ke fields:
-    img, title, date, desc  -> content (date apni asli date se badlo)
-    song   -> optional; na do to base song chalta rahega
-    accent -> [R,G,B] light/glow ka rang
-    bg1/bg2 -> poore page ke background ke rang
-    scene  -> particles: "sparkles" | "hearts" | "rain" | "petals" | "fireflies" | "embers" | "snow"
+    img, title, date, desc -> content
+    song -> exact uploaded soundtrack for that memory
+    accent/bg1/bg2/scene -> visual theme
   */
   memories: [
-    { img: "media/img1.jpg", song: "media/song1.mp3", title: "Hamari Pehli Mulaqat", date: "12 March 2025",
-      desc: "Wo din jab sab kuch shuru hua. Mujhe aaj bhi yaad hai tum kitni pyaari lag rahi thi.",
+    { img: "media/img1.jpg", song: "media/Tu phela phela pyaar hai mera.mp3", title: "Our First Kiss 💗",
+      date: "", desc: "A moment that turned into a memory I'll always treasure. The very first chapter of us. 💗🥹✨",
       accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", scene: "sparkles" },
-    { img: "media/img2.jpg", song: "media/song1.mp3", title: "Wo Pehla Date", date: "2 April 2025",
-      desc: "Time kab nikal gaya pata hi nahi chala. Bas tumhari baatein aur tumhari muskaan.",
+    { img: "media/img2.jpg", song: "media/AANKHON SE BATANA LYRICS.mp3", title: "The Random Meetups 🌸",
+      date: "", desc: "The most unexpected plans became some of our favourite memories. Maybe the best moments are never planned. 🫣🌸🫶🏻",
       accent: [255, 170, 90], bg1: "#2b1606", bg2: "#070302", scene: "hearts" },
-    { img: "media/img3.jpg", song: "media/song2.mp3", title: "Barish Wali Shaam", date: "18 July 2025",
-      desc: "Bheegte hue bhi wo din sabse sundar tha, kyunki tum saath thi.",
+    { img: "media/img3.jpg", song: "media/Chura Liya Hai Tumne Jo Dil Ko.mp3", title: "You in the Sarees 🌷",
+      date: "", desc: "Every saree has its own charm, but somehow, you make every single one unforgettable. 🌷😍✨",
       accent: [110, 170, 255], bg1: "#08162e", bg2: "#02040a", scene: "rain" },
-    { img: "media/img4.jpg", song: "media/song2.mp3", title: "Tumhara Birthday", date: "9 September 2025",
-      desc: "Tumhari khushi dekhna mere liye sabse bada gift tha.",
+    { img: "media/img4.jpg", song: "media/Dooron Doroon Song.mp3", title: "The Separation That Held Us Tighter 🌙",
+      date: "", desc: "Miles may have separated our places, but they never managed to separate our hearts. We only grew closer. 🌙🫂💞",
       accent: [200, 130, 255], bg1: "#1d0a2e", bg2: "#06020a", scene: "petals" },
-    { img: "media/img5.jpg", song: "media/song3.mp3", title: "Hamari Trip", date: "21 October 2025",
-      desc: "Naye raaste, purani baatein, aur tumhara haath mere haath mein.",
+    { img: "media/img5.jpg", song: "media/Until I Found You.mp3", title: "Our Puja Meetup 🪔",
+      date: "", desc: "Among all the lights and celebrations, getting to see you was the most beautiful part of it all. 🪔❤️✨",
       accent: [90, 220, 170], bg1: "#06261d", bg2: "#02070a", scene: "fireflies" },
     { img: "media/img6.jpg", song: "media/song3.mp3", title: "Aane Wala Kal", date: "1 January 2027",
       desc: "Ye toh bas shuruaat hai. Hamari kahani ke abhi bahut se pyaare panne baaki hain.",
       accent: [255, 210, 90], bg1: "#2a2306", bg2: "#070602", scene: "embers" }
-  ]
 };
 
 /* =====================================================
