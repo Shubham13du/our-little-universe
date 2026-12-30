@@ -16,7 +16,31 @@ const cd=$("#countdown");holder.insertBefore(together,cd||footer||null);holder.i
 const start=new Date(CFG.start).getTime(),nodes={d:$('[data-k="d"]',together),h:$('[data-k="h"]',together),m:$('[data-k="m"]',together),s:$('[data-k="s"]',together)};
 function tick(){const x=Math.max(0,Date.now()-start),v={d:Math.floor(x/86400000),h:pad(Math.floor(x/3600000)%24),m:pad(Math.floor(x/60000)%60),s:pad(Math.floor(x/1000)%60)};Object.keys(v).forEach(k=>nodes[k].textContent=String(v[k]));}tick();setInterval(tick,1000);
 let flipped=0;const grid=$(".pr-grid",promises),done=$(".pr-done",promises);CFG.promises.forEach((txt,i)=>{const b=document.createElement("button");b.type="button";b.className="pr-card";b.innerHTML='<div class="pr-in"><div class="pr-f">'+["✨","💫","🌸","💖","🌙","💍"][i]+'</div><div class="pr-b"></div></div>';$(".pr-b",b).textContent=txt;b.addEventListener("click",()=>{if(b.classList.contains("flip"))return;b.classList.add("flip");if(++flipped===CFG.promises.length){done.textContent="Ye saare wade main nibhaunga, pakka 💍";done.classList.add("show");if(window.Companion&&Companion.celebrate)Companion.celebrate();}});grid.appendChild(b);});
-const mail=document.createElement("a");mail.className="ex-btn";mail.textContent="Send to Shubham 💌";mail.href="mailto:"+CFG.email+"?subject="+encodeURIComponent("A reply from Our Little Universe 💖")+"&body="+encodeURIComponent("Hi Shubham,\n\nMaine tumhari website dekhi… 💖\n\nMera reply:\n\n");$("#exBtns",reply).appendChild(mail);
+const replyForm=document.createElement("form");
+replyForm.id="shubhamReplyForm";
+replyForm.innerHTML='<label for="replyMessage" style="display:block;margin:0 auto 10px;color:#ffffffc9">Your message for Shubham 💗</label><textarea id="replyMessage" name="message" required maxlength="5000" rows="6" placeholder="Write whatever is on your mind..." style="display:block;width:min(560px,90vw);margin:0 auto;padding:16px;border-radius:16px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font:16px inherit;resize:vertical;outline:none"></textarea><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><button class="ex-btn" type="submit" id="replySend" style="margin-top:18px">Send Reply 💌</button><p id="replyStatus" role="status" aria-live="polite" class="ex-text" style="margin-top:14px;min-height:28px"></p>';
+$("#exBtns",reply).appendChild(replyForm);
+replyForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const message=$("#replyMessage",replyForm).value.trim();
+ const status=$("#replyStatus",replyForm),button=$("#replySend",replyForm);
+ if(!message){status.textContent="Pehle apna message likho 💗";return;}
+ button.disabled=true;button.textContent="Sending…";status.textContent="Sending your reply to Shubham…";
+ try{
+  const response=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(CFG.email),{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({message:message,_subject:"A reply from Our Little Universe 💖",_template:"table",_honey:""})
+  });
+  const data=await response.json();
+  if(!response.ok||!data.success) throw new Error(data.message||"The email service could not accept the message.");
+  status.textContent="Your reply has been submitted! 💗 If this is the first submission, Shubham must confirm the activation email before replies start arriving.";
+  replyForm.reset();
+ }catch(error){
+  status.textContent="Couldn't send just now. Please try again in a moment. 💌";
+  console.error("Reply form error:",error);
+ }finally{button.disabled=false;button.textContent="Send Reply 💌";}
+});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("ex-in");}),{threshold:.2});document.querySelectorAll(".ex-rev").forEach(e=>io.observe(e));
 const bubble=document.createElement("div");bubble.className="ex-bubble";document.body.appendChild(bubble);let lastSay=0,hideTimer=null;
 function say(msg,hold){if(!msg||!window.Companion||!Companion.box)return;clearTimeout(hideTimer);lastSay=performance.now();bubble.textContent=msg;const b=Companion.box();if(b&&b.shown)bubble.style.transform="translate3d("+Math.max(120,Math.min(innerWidth-120,b.x))+"px,"+Math.max(70,b.y-12)+"px,0) translate(-50%,-100%)";bubble.classList.add("show");hideTimer=setTimeout(()=>bubble.classList.remove("show"),hold||4200);}
