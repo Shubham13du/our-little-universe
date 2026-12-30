@@ -164,14 +164,12 @@ h1, h2, h3 { font-family: "Playfair Display", serif; margin: 0; }
 }
 
 .hero-signature {
-  margin: -2px 0 2px;
-  font-family: "Caveat", cursive;
-  font-size: clamp(34px, 6vw, 52px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 1px;
-  color: #ffd6e7;
-  text-shadow: 0 2px 18px rgba(255, 150, 195, 0.55);
+  display: block;
+  width: clamp(210px, 34vw, 300px);
+  height: auto;
+  margin: -2px auto 2px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 16px rgba(255, 150, 195, 0.38));
 }
 
 .hero .hero-copy p {
