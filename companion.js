@@ -484,5 +484,6 @@
     ready = true;
   }
 
-  window.Companion = { init: init, update: update, mood: mood, look: look, celebrate: celebrate, _S: S };
+  function box() { if (!cv || !ready) return null; const r=cv.getBoundingClientRect(); const opacity=Number(cv.style.opacity || "1"); return {shown:opacity>0.05 && r.width>0 && r.height>0,x:r.left+r.width/2,y:r.top,h:r.height}; }
+  window.Companion = { init:init, update:update, mood:mood, look:look, celebrate:celebrate, box:box, _S:S };
 })();
