@@ -33,7 +33,7 @@ const CONFIG = {
     { img: "media/img2.jpeg", song: "media/AANKHON SE BATANA LYRICS.mp3", title: "The Random Meetups 🌸",
       date: "", desc: "The most unexpected plans became some of our favourite memories. Maybe the best moments are never planned. 🫣🌸🫶🏻",
       accent: [255, 170, 90], bg1: "#2b1606", bg2: "#070302", scene: "hearts" },
-    { img: "media/img3.jpeg", song: "media/Chura Liya Hai Tumne Jo Dil Ko.mp3", title: "You in the Sarees 🌷",
+    { img: "media/img3.png", song: "media/Chura Liya Hai Tumne Jo Dil Ko.mp3", title: "You in the Sarees 🌷",
       date: "", desc: "Every saree has its own charm, but somehow, you make every single one unforgettable. 🌷😍✨",
       accent: [110, 170, 255], bg1: "#08162e", bg2: "#02040a", scene: "rain" },
     { img: "media/img4.jpeg", song: "media/Dooron Doroon Song.mp3", title: "The Separation That Held Us Tighter 🌙",
