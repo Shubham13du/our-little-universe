@@ -27,22 +27,22 @@ const CONFIG = {
     accent/bg1/bg2/scene -> visual theme
   */
   memories: [
-    { img: "media/img1.jpg", song: "media/Tu phela phela pyaar hai mera.mp3", title: "Our First Kiss 💗",
+    { img: "media/img1.jpeg", song: "media/Tu phela phela pyaar hai mera.mp3", title: "Our First Kiss 💗",
       date: "", desc: "A moment that turned into a memory I'll always treasure. The very first chapter of us. 💗🥹✨",
       accent: [255, 120, 160], bg1: "#2a0a1f", bg2: "#05020a", scene: "sparkles" },
-    { img: "media/img2.jpg", song: "media/AANKHON SE BATANA LYRICS.mp3", title: "The Random Meetups 🌸",
+    { img: "media/img2.jpeg", song: "media/AANKHON SE BATANA LYRICS.mp3", title: "The Random Meetups 🌸",
       date: "", desc: "The most unexpected plans became some of our favourite memories. Maybe the best moments are never planned. 🫣🌸🫶🏻",
       accent: [255, 170, 90], bg1: "#2b1606", bg2: "#070302", scene: "hearts" },
-    { img: "media/img3.jpg", song: "media/Chura Liya Hai Tumne Jo Dil Ko.mp3", title: "You in the Sarees 🌷",
+    { img: "media/img3.jpeg", song: "media/Chura Liya Hai Tumne Jo Dil Ko.mp3", title: "You in the Sarees 🌷",
       date: "", desc: "Every saree has its own charm, but somehow, you make every single one unforgettable. 🌷😍✨",
       accent: [110, 170, 255], bg1: "#08162e", bg2: "#02040a", scene: "rain" },
-    { img: "media/img4.jpg", song: "media/Dooron Doroon Song.mp3", title: "The Separation That Held Us Tighter 🌙",
+    { img: "media/img4.jpeg", song: "media/Dooron Doroon Song.mp3", title: "The Separation That Held Us Tighter 🌙",
       date: "", desc: "Miles may have separated our places, but they never managed to separate our hearts. We only grew closer. 🌙🫂💞",
       accent: [200, 130, 255], bg1: "#1d0a2e", bg2: "#06020a", scene: "petals" },
-    { img: "media/img5.jpg", song: "media/Until I Found You.mp3", title: "Our Puja Meetup 🪔",
+    { img: "media/img5.jpeg", song: "media/Until I Found You.mp3", title: "Our Puja Meetup 🪔",
       date: "", desc: "Among all the lights and celebrations, getting to see you was the most beautiful part of it all. 🪔❤️✨",
       accent: [90, 220, 170], bg1: "#06261d", bg2: "#02070a", scene: "fireflies" },
-    { img: "media/img6.jpg", song: "media/Reflections.mp3", title: "The Closeness",
+    { img: "media/img6.jpeg", song: "media/Reflections.mp3", title: "The Closeness",
       date: "", desc: "At that time, you were so close to me, yet I was scared of you going far away… because I could see my reflection in your eyes. 👀🫂🫠💋",
       accent: [255, 210, 90], bg1: "#2a2306", bg2: "#070602", scene: "embers" }
   ]
